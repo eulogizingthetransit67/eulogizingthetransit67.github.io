@@ -225,7 +225,7 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 
     <div id="more">
       <section id="desmos-moves">
-        <h2>Five Desmos moves to practice</h2>
+        <h2>Eight Desmos moves to practice</h2>
         <p class="lead">Practice these before test day, so that the calculator saves you time.</p>
         <div class="panel pad">
           <ol class="steps">
@@ -234,9 +234,36 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
             <li><b>Find a vertex or an intercept.</b> Type the function and click the gray points on its graph.</li>
             <li><b>Check equivalent expressions.</b> Graph <code>y=</code> each expression. If the curves lie exactly on top of each other, they match.</li>
             <li><b>Fit a line to a table.</b> Add a table, then type <code>y_1~mx_1+b</code> to get the slope and intercept.</li>
+            <li><b>Find an unknown constant.</b> Type the equation with its letter, such as <code>y=x^2+kx+9</code>, and add the slider for <code>k</code>. Drag it until the graph does what the question says, then check the value by hand.</li>
+            <li><b>Get statistics from a list.</b> Type <code>mean([4,6,11])</code> or <code>median([3,5,8,10])</code>.</li>
+            <li><b>Switch to degrees.</b> Desmos starts in radians. Open the graph settings and choose Degrees, then type <code>sin(30)</code> to check that you get 0.5.</li>
           </ol>
-          <p class="note">Desmos isn’t always faster. For a short equation, solving by hand often takes less time than typing.</p>
+          <p class="note">Desmos isn’t always faster. For a short equation, solving by hand often takes less time than typing. If the answer must be exact, such as a root, a fraction or π, don’t rely on a rounded decimal.</p>
         </div>
+      </section>
+
+      <section id="typing-answers">
+        <h2>Typing your own answer</h2>
+        <p class="lead">About a quarter of the questions have no choices, so you type the answer yourself. A correct answer in the wrong form can lose the point.</p>
+        <div class="panel pad">
+          <ol class="steps">
+            <li><b>Watch the length.</b> You get up to 5 characters, or 6 if the answer is negative. The decimal point, slash and minus sign all count.</li>
+            <li><b>Use all the space for a long decimal.</b> Round it or cut it off only when the box is full. If a fraction is too long, type it as a decimal.</li>
+            <li><b>Turn mixed numbers into a fraction or decimal.</b></li>
+            <li><b>Leave out symbols.</b> No percent signs, dollar signs, commas or units.</li>
+            <li><b>Enter only one answer,</b> even if more than one is correct.</li>
+          </ol>
+        </div>
+        <div class="scroll"><table class="formulas">
+          <thead><tr><th>Your answer</th><th>Type</th><th>Don’t type</th></tr></thead>
+          <tbody>
+            <tr><td>five sixths</td><td><code>5/6</code> or <code>.8333</code></td><td><code>.83</code></td></tr>
+            <tr><td>two and a half</td><td><code>5/2</code> or <code>2.5</code></td><td><code>2 1/2</code></td></tr>
+            <tr><td>minus one third</td><td><code>-1/3</code> or <code>-.3333</code></td><td><code>-.33</code></td></tr>
+            <tr><td>45 percent, when asked for the percentage</td><td><code>45</code></td><td><code>45%</code></td></tr>
+            <tr><td>1,250 dollars</td><td><code>1250</code></td><td><code>$1,250</code></td></tr>
+          </tbody>
+        </table></div>
       </section>
 
       <section id="memorize-list">
@@ -256,7 +283,7 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 
 <footer>
   <div class="wrap">
-    <p>Exam format and topic weights: <a href="https://satsuite.collegeboard.org/k12-educators/about/alignment/math">College Board Math specifications</a>. All examples are original. This is an independent study guide, not made or endorsed by College Board.</p>
+    <p>Exam format and topic weights: <a href="https://satsuite.collegeboard.org/k12-educators/about/alignment/math">College Board Math specifications</a>. Reference sheet and answer-typing rules: checked against the directions in College Board’s SAT Practice Test 11. All examples are original. This is an independent study guide, not made or endorsed by College Board.</p>
   </div>
 </footer>
 
@@ -297,11 +324,11 @@ Formula: a \ne c\text{: one} \quad a = c,\ b \ne d\text{: none} \quad a = c,\ b 
 Meaning: For $ax + b = cx + d$: one solution if $a \ne c$. No solution if $a = c$ but $b \ne d$. Infinitely many if $a = c$ and $b = d$.
 Example: $2x + 3 = 2x + k$ has infinitely many solutions when $k = 3$, and none for any other $k$.
 Trap: Reading $x = 0$ as “no solution”. Zero is a number, so that is one solution.
-LEVEL: Good
 TERM: Turning words into an equation
 Meaning: “Per” or “each” usually marks the number that multiplies the variable. A one-time amount is the constant.
 Example: A taxi costs \$3 plus \$2 per km. A \$15 ride gives $3 + 2k = 15$, so $k = 6$ km.
 Trap: Reversing a subtraction. “5 less than $x$” is {v $x - 5$}, not {x $5 - x$}
+LEVEL: Good
 TERM: Equation with fractions
 Meaning: Multiply every term by the lowest common denominator to clear the fractions.
 Example: $\frac{x}{2} + \frac{x}{3} = 10$. Multiply by 6: $3x + 2x = 60$, so $x = 12$.
@@ -341,6 +368,11 @@ Formula: f(x) = mx + b
 Meaning: A function that goes up or down by the same amount for each step in $x$.
 Example: If $f(2) = 7$ and $f(5) = 16$, then $m = \frac{9}{3} = 3$ and $f(x) = 3x + 1$.
 Trap: In a table where $x$ goes up by 3, the change in $y$ isn’t the slope yet. Divide it by 3.
+TERM: Two amounts that make a total
+Formula: Ax + By = C
+Meaning: In a story, $Ax$ and $By$ are two parts that add up to the total $C$.
+Example: Child tickets cost \$5 and adult tickets cost \$8. Sales of \$200 give $5x + 8y = 200$.
+Trap: Mixing up number and money. $x$ is how many child tickets were sold; $5x$ is the money from them.
 LEVEL: Good
 TERM: Point-slope form [Memorize]
 Formula: y - y_1 = m(x - x_1)
@@ -352,11 +384,6 @@ Formula: Ax + By = C \quad m = -\frac{A}{B}
 Meaning: A form with both variables on one side. You can read the slope from it without rearranging.
 Example: $3x + 4y = 12$ has slope $-\frac{3}{4}$.
 Trap: Forgetting the minus sign, or flipping the fraction.
-TERM: Two amounts that make a total
-Formula: Ax + By = C
-Meaning: In a story, $Ax$ and $By$ are two parts that add up to the total $C$.
-Example: Child tickets cost \$5 and adult tickets cost \$8. Sales of \$200 give $5x + 8y = 200$.
-Trap: Mixing up number and money. $x$ is how many child tickets were sold; $5x$ is the money from them.
 TERM: Parallel lines [Memorize]
 Formula: m_1 = m_2
 Meaning: Lines with the same slope and different intercepts. They never meet.
@@ -397,11 +424,11 @@ Formula: \frac{a_1}{a_2} = \frac{b_1}{b_2} \ne \frac{c_1}{c_2} \;\Rightarrow\; \
 Meaning: Different slopes give one solution. Same slope with different intercepts gives none. The same line twice gives infinitely many.
 Example: $2x + 3y = 5$ and $4x + 6y = k$ have infinitely many solutions when $k = 10$, and none otherwise.
 Trap: Comparing only the $x$ and $y$ numbers. You need the constants to tell “none” from “infinitely many”.
-LEVEL: Good
 TERM: Word problem with two unknowns
 Meaning: Usually one equation counts things and the other adds up money, weight or time.
 Example: 20 tickets at \$5 or \$8 cost \$130: $x + y = 20$ and $5x + 8y = 130$, so $x = 10$ and $y = 10$.
 Trap: Putting the prices in the counting equation, or the total cost in both.
+LEVEL: Good
 TERM: Combining equations for an expression
 Meaning: Sometimes adding or subtracting the equations gives the answer without solving for each variable.
 Example: $3x + 2y = 11$ and $2x + 3y = 14$. Add them: $5x + 5y = 25$, so $x + y = 5$.
@@ -438,7 +465,7 @@ Trap: Testing a point in only one of the inequalities.
 LEVEL: Extra
 TERM: Compound inequality
 Meaning: Two inequalities written as one. Do each step to all three parts.
-Example: $-1 < 2x + 3 \le 9$ gives $-4 < 2x \le 6$, so $-2 < x \le 3$.
+Example: $-1 < 2x + 3 \le 9$ gives $-4 < 2x \le 6$, so $-2 < x \le 3$. Five integers fit: $-1, 0, 1, 2, 3$.
 Trap: Changing only the middle and one end.
 
 DOMAIN: Advanced Math | About 35% of the questions
@@ -529,6 +556,11 @@ Formula: y = a(x - r_1)(x - r_2)
 Meaning: Shows the $x$-intercepts $r_1$ and $r_2$. The vertex is halfway between them.
 Example: $y = (x - 1)(x - 7)$ crosses at 1 and 7, so its vertex is at $x = 4$, $y = -9$.
 Trap: Taking an intercept as the vertex.
+TERM: Solving with square roots
+Formula: x^2 = k \Rightarrow x = \pm\sqrt{k}
+Meaning: When only a square contains the variable, take the square root of both sides.
+Example: $(x - 2)^2 = 25$ gives $x - 2 = 5$ or $x - 2 = -5$, so $x = 7$ or $x = -3$.
+Trap: Forgetting the negative root and giving only $x = 7$.
 LEVEL: Good
 TERM: Standard form of a quadratic
 Formula: y = ax^2 + bx + c
@@ -567,11 +599,6 @@ Formula: a^0 = 1 \qquad a^{-n} = \frac{1}{a^n}
 Meaning: A negative exponent means “one over”. Any nonzero number to the power 0 is 1.
 Example: $2^{-3} = \frac{1}{8}$ and $5^0 = 1$.
 Trap: Making the answer negative: {x $2^{-3} = -8$}
-TERM: Fractional exponents [Memorize]
-Formula: a^{\frac{m}{n}} = \sqrt[n]{a^m}
-Meaning: The bottom number is the root, and the top number is the power.
-Example: $8^{\frac{2}{3}} = (\sqrt[3]{8})^2 = 2^2 = 4$
-Trap: Multiplying by the fraction: {x $8^{\frac{2}{3}} = \frac{16}{3}$}
 TERM: Exponential function [Memorize]
 Formula: y = a \cdot b^x
 Meaning: $a$ is the starting value, and $b$ is what you multiply by each time.
@@ -593,6 +620,11 @@ Formula: y = a \cdot 2^{\frac{t}{d}}
 Meaning: $d$ is how long it takes to double. The exponent counts how many times it has doubled.
 Example: 100 bacteria that double every 3 hours: after 12 hours, $100 \cdot 2^4 = 1600$.
 Trap: Multiplying by the time instead of dividing: {x $100 \cdot 2^{3t}$} {v $100 \cdot 2^{\frac{t}{3}}$}
+TERM: Fractional exponents [Memorize]
+Formula: a^{\frac{m}{n}} = \sqrt[n]{a^m}
+Meaning: The bottom number is the root, and the top number is the power.
+Example: $8^{\frac{2}{3}} = (\sqrt[3]{8})^2 = 2^2 = 4$
+Trap: Multiplying by the fraction: {x $8^{\frac{2}{3}} = \frac{16}{3}$}
 LEVEL: Extra
 TERM: Making the bases equal
 Meaning: If two powers with the same base are equal, their exponents are equal.
@@ -607,6 +639,10 @@ TERM: Changing the time unit of a rate
 Meaning: Rewrite the base with exponent rules to see the rate for a different period.
 Example: $(1.21)^t = (1.1)^{2t}$, so 21% a year is the same as 10% every half year.
 Trap: Dividing the percentage: half a year isn’t 10.5%.
+TERM: Exponential function from two points
+Meaning: Divide the two outputs to find the growth factor. The value at $x = 0$ is the start.
+Example: $f(x) = ab^x$ with $f(0) = 5$ and $f(2) = 45$: $a = 5$ and $b^2 = \frac{45}{5} = 9$, so $b = 3$ (for $b > 0$).
+Trap: Stopping at 9. That is the growth over *two* steps, not one.
 
 TOPIC: Functions and other nonlinear equations | Function notation, graphs, and equations with roots, fractions or absolute values.
 LEVEL: Must
@@ -627,15 +663,15 @@ TERM: Radical equation [Desmos]
 Meaning: Get the square root alone, square both sides, then check each answer.
 Example: $\sqrt{x + 3} = x - 3$ gives $x = 6$ or $x = 1$. Only 6 works.
 Trap: Skipping the check. Squaring can create a false answer, called an extraneous solution.
+TERM: System with a line and a curve [Desmos]
+Meaning: Set the two expressions for $y$ equal and solve. There can be 0, 1 or 2 solutions.
+Example: $y = x + 2$ and $y = x^2$ meet at $(2, 4)$ and $(-1, 1)$.
+Trap: Stopping at the $x$-values when the question asks for a point or for $y$.
 LEVEL: Good
 TERM: Rational equation
 Meaning: Multiply by the denominator to clear the fraction. The denominator can never be 0.
 Example: $\frac{6}{x - 1} = 3$ gives $6 = 3(x - 1)$, so $x = 3$.
 Trap: Keeping an answer that makes a denominator 0.
-TERM: System with a line and a curve [Desmos]
-Meaning: Set the two expressions for $y$ equal and solve. There can be 0, 1 or 2 solutions.
-Example: $y = x + 2$ and $y = x^2$ meet at $(2, 4)$ and $(-1, 1)$.
-Trap: Stopping at the $x$-values when the question asks for a point or for $y$.
 TERM: Function inside a function
 Meaning: Work from the inside out. The inner output becomes the outer input.
 Example: If $f(x) = 2x + 1$ and $g(x) = x^2$, then $f(g(3)) = f(9) = 19$.
@@ -709,6 +745,19 @@ Formula: \text{density} = \frac{\text{mass}}{\text{volume}}
 Meaning: How much there is in each unit of space. Population density is people ÷ area.
 Example: $50 \text{ cm}^3$ of aluminum at $2.7 \text{ g/cm}^3$ has a mass of $50 \times 2.7 = 135$ g.
 Trap: Dividing when you should multiply. Let the units tell you what to do.
+TERM: Squared and cubed units
+Meaning: Convert each dimension. Square the conversion for area, and cube it for volume.
+Example: 1 ft = 12 in, so $3 \text{ ft}^2 = 3 \times 12^2 = 432 \text{ in}^2$.
+Trap: Converting only once: {x $3 \times 12 = 36 \text{ in}^2$}
+TERM: Inverse variation [Memorize]
+Formula: xy = k
+Meaning: When one amount is multiplied by a number, the other is divided by it. Their product stays the same.
+Example: 6 workers need 10 days, which is 60 worker-days. At the same pace, 4 workers need $\frac{60}{4} = 15$ days.
+Trap: Using a normal proportion, which says that fewer workers finish sooner.
+TERM: Combined work rates
+Meaning: Turn each time into a rate, such as “jobs per hour”, and add the rates.
+Example: One pump fills a tank in 3 hours and another in 6 hours. Together: $\frac{1}{3} + \frac{1}{6} = \frac{1}{2}$ tank per hour, so 2 hours.
+Trap: Adding or averaging the times: {x $\frac{3 + 6}{2} = 4.5$ hours}
 
 TOPIC: One-variable data | Describing the center and spread of a list of numbers.
 LEVEL: Must
@@ -734,15 +783,10 @@ TERM: Outlier
 Meaning: A value far away from the rest. It pulls the mean but hardly moves the median.
 Example: 2, 3, 4, 5, 6 has mean 4 and median 4. Change 6 to 56: the mean is 14, but the median is still 4.
 Trap: Choosing the mean as the typical value when there is an outlier. The median describes the data better.
-LEVEL: Good
 TERM: Missing value from a mean
 Meaning: Find the total first, then subtract what you know.
 Example: Five numbers have mean 12, so their sum is 60. If four of them add up to 50, the fifth is 10.
 Trap: Averaging the averages, or dividing by 4 instead of 5.
-TERM: Frequency table
-Meaning: Shows how many times each value appears. Multiply each value by its frequency to get the sum.
-Example: 1 appears 3 times, 2 appears 5 times and 3 appears 2 times. Mean: $\frac{3 + 10 + 6}{10} = 1.9$.
-Trap: Dividing by the number of rows (3) instead of the number of values (10).
 TERM: Box plot
 Figure: boxplot
 Meaning: Shows the minimum, first quartile (Q1), median, third quartile (Q3) and maximum.
@@ -752,45 +796,63 @@ TERM: Histogram
 Meaning: Bars that show how many values fall in each interval.
 Example: A bar of height 6 over 10–20 means that 6 values are in that interval.
 Trap: Claiming an exact median or mean. You only know the interval, not the values.
+TERM: Dot plot
+Meaning: Each dot is one value. Dots stacked above a number show how often it appears.
+Example: 2 dots above 1, 3 above 2 and 1 above 5 means 1, 1, 2, 2, 2, 5. The median is 2.
+Trap: Counting the numbers on the axis instead of the dots.
+LEVEL: Good
+TERM: Frequency table
+Meaning: Shows how many times each value appears. Multiply each value by its frequency to get the sum.
+Example: 1 appears 3 times, 2 appears 5 times and 3 appears 2 times. Mean: $\frac{3 + 10 + 6}{10} = 1.9$.
+Trap: Dividing by the number of rows (3) instead of the number of values (10).
+TERM: Changing every value
+Meaning: Adding a number moves the mean and median but not the spread. Multiplying changes them all.
+Example: Add 5 to every score: the mean goes up by 5, and the range and standard deviation stay the same.
+Trap: Adding 5 to the standard deviation as well.
+TERM: Mode
+Meaning: The value that appears most often.
+Example: The mode of 2, 3, 3, 3, 8 is 3.
+Trap: Giving how many times it appears. In a frequency table, the mode is the value, not the biggest frequency.
 LEVEL: Extra
 TERM: Weighted mean
 Meaning: Combine groups by their totals, so that bigger groups count more.
 Example: 20 students average 70 and 30 students average 80: $\frac{1400 + 2400}{50} = 76$.
 Trap: Averaging the two averages: {x $\frac{70 + 80}{2} = 75$}
-TERM: Changing every value
-Meaning: Adding a number moves the mean and median but not the spread. Multiplying changes them all.
-Example: Add 5 to every score: the mean goes up by 5, and the range and standard deviation stay the same.
-Trap: Adding 5 to the standard deviation as well.
 
 TOPIC: Two-variable data | How two quantities move together.
 LEVEL: Must
 TERM: Scatterplot
 Figure: scatter
-Meaning: Each point shows two values for one person or thing. A rising pattern is a positive association; a falling one is negative.
+Meaning: Each point shows two values for one person or thing. A rising pattern is a positive association; a falling one is negative. No clear pattern means no association.
 Example: In the picture, more hours of study go with higher scores.
 Trap: Saying that one thing *causes* the other. A pattern alone can’t prove that.
 TERM: Line of best fit [Desmos]
 Meaning: The line that follows the pattern most closely. Use it to predict.
 Example: With $y = 2.5x + 10$, the prediction at $x = 8$ is 30.
 Trap: Reading a nearby point instead of the line when the question says “predicted”.
+TERM: Linear or exponential model
+Meaning: Linear adds the same amount each time. Exponential multiplies by the same number each time.
+Example: 5, 8, 11, 14 is linear. 5, 10, 20, 40 is exponential.
+Trap: “Grows by 5 *people* a year” is linear. “Grows by 5 *percent* a year” is exponential.
 LEVEL: Good
 TERM: Slope of a line of best fit
 Meaning: The *predicted* change in $y$ for each extra 1 in $x$.
 Example: In $y = 2.5x + 10$, the score is predicted to rise by 2.5 points for each extra hour.
 Trap: Choosing an answer that says every student gains exactly 2.5 points.
-TERM: Actual and predicted values
-Meaning: A point above the line is higher than predicted. A point below it is lower.
-Example: Actual 34, predicted 30: the actual value is $34 - 30 = 4$ more than predicted.
-Trap: Measuring sideways. Compare the heights at the same $x$.
-TERM: Linear or exponential model
-Meaning: Linear adds the same amount each time. Exponential multiplies by the same number each time.
-Example: 5, 8, 11, 14 is linear. 5, 10, 20, 40 is exponential.
-Trap: “Grows by 5 *people* a year” is linear. “Grows by 5 *percent* a year” is exponential.
+TERM: Residual [Memorize]
+Formula: \text{residual} = \text{actual} - \text{predicted}
+Meaning: How far a point is above or below the line of best fit. Above the line is positive, and below is negative.
+Example: Actual 34, predicted 30: the residual is $34 - 30 = 4$.
+Trap: Subtracting the wrong way round, or measuring sideways. Compare the heights at the same $x$.
 LEVEL: Extra
 TERM: Predicting outside the data
 Meaning: A model is only reliable inside the range of the data it came from.
 Example: Ten weeks of plant growth can’t tell you its height in five years.
 Trap: Trusting a prediction because the equation gives a number.
+TERM: Moving the starting year
+Meaning: Rewriting a model so that time counts from a later year. The slope stays, but the starting value changes.
+Example: $P = 200 + 15t$, with $t$ in years since 2010. For $s$ years since 2015, $t = s + 5$, so $P = 275 + 15s$.
+Trap: Keeping 200 as the starting value.
 
 TOPIC: Probability and samples | Chance, and what a survey can really tell you.
 LEVEL: Must
@@ -808,7 +870,6 @@ TERM: Conditional probability
 Meaning: The probability inside one group only. Look for “given that”, “of the” or “if … is chosen from”.
 Example: Given that the student is a girl, the probability that she walks is $\frac{12}{18} = \frac{2}{3}$ (same table).
 Trap: Dividing by the grand total: {x $\frac{12}{40}$}
-LEVEL: Good
 TERM: Random sample
 Meaning: Everyone in the population has an equal chance of being chosen. Then the result applies to that population.
 Example: A random sample of students at one school tells you about that school.
@@ -821,11 +882,25 @@ TERM: Margin of error
 Meaning: How far the true population value could reasonably be from the sample result.
 Example: 62% with a margin of error of 3% means that the true value is plausibly between 59% and 65%.
 Trap: Applying it to individual people. A larger random sample usually makes the margin smaller.
+TERM: Experiment or observational study
+Meaning: In an experiment, the researcher decides who gets what. In an observational study, such as a survey, the researcher only watches or asks. Only an experiment with *random assignment* can show cause and effect.
+Example: Randomly giving half the volunteers a new diet can show whether the diet had an effect on them.
+Trap: Confusing random assignment with random *selection*, which lets you apply the result to the population.
+TERM: Biased sample
+Meaning: A sample chosen in a way that favors some people, so it doesn’t represent the population.
+Example: Asking people at a gym how often they exercise will overestimate the figure for the whole city.
+Trap: Thinking that a bigger sample fixes it. More people from the same gym are still people at a gym.
+LEVEL: Good
+TERM: Complement (“not” questions) [Memorize]
+Formula: P(\text{not } A) = 1 - P(A)
+Meaning: The probability that something doesn’t happen.
+Example: If the probability of rain is 0.35, the probability of no rain is $1 - 0.35 = 0.65$.
+Trap: Adding up many cases when one subtraction would do.
 LEVEL: Extra
-TERM: Experiment or survey
-Meaning: Only an experiment with *random assignment* can show cause and effect.
-Example: Randomly giving half the volunteers a new diet lets you say whether the diet had an effect on them.
-Trap: Confusing it with random *selection*, which lets you apply the result to the population.
+TERM: Expected count
+Meaning: Probability × total. It also works backward, to find a missing total.
+Example: The probability of picking a red card is $\frac{2}{5}$, and there are 14 red cards. The total is $14 \div \frac{2}{5} = 35$.
+Trap: Multiplying when you already have the part. 14 is the part, so divide.
 
 DOMAIN: Geometry and Trigonometry | About 15% of the questions
 
@@ -952,12 +1027,12 @@ Figure: special
 Meaning: The side ratios for 45-45-90 and 30-60-90 triangles.
 Example: In a 30-60-90 triangle with short leg 5, the hypotenuse is 10 and the long leg is $5\sqrt{3}$.
 Trap: Putting $2x$ on the long leg. It is the hypotenuse, opposite the right angle.
-LEVEL: Good
 TERM: Pythagorean triples [Memorize]
 Formula: 3\text{-}4\text{-}5 \quad 5\text{-}12\text{-}13 \quad 8\text{-}15\text{-}17 \quad 7\text{-}24\text{-}25
 Meaning: Whole-number sides that fit a right triangle. Multiples work too.
 Example: Legs 10 and 24 are $2 \times (5, 12)$, so the hypotenuse is 26.
 Trap: Forgetting that the largest number is always the hypotenuse. Sides 4 and 5 as *legs* don’t give 3.
+LEVEL: Good
 TERM: Sine and cosine of complementary angles [Memorize]
 Formula: \sin x^\circ = \cos(90 - x)^\circ
 Meaning: If two angles add up to $90^\circ$, the sine of one equals the cosine of the other.
@@ -970,23 +1045,32 @@ Trap: Multiplying the ratio by the scale factor.
 TERM: Finding a side with trigonometry [Desmos]
 Meaning: Choose the ratio that uses the side you know and the side you want.
 Example: Hypotenuse 20 and angle $30^\circ$: the opposite side is $20 \sin 30^\circ = 10$.
-Trap: Having the calculator in the wrong mode. Check that Desmos is set to degrees before you type an angle in degrees.
+Trap: Leaving the calculator in radians. Desmos starts in radians, so switch it to degrees first.
 TERM: Radians and degrees [Given]
 Formula: 2\pi \text{ radians} = 360^\circ
 Meaning: Another unit for angles. Multiply degrees by $\frac{\pi}{180}$ to get radians.
 Example: $60^\circ = 60 \times \frac{\pi}{180} = \frac{\pi}{3}$
 Trap: Using $\frac{180}{\pi}$ by mistake. That turns radians into degrees.
-LEVEL: Extra
 TERM: Distance and midpoint [Memorize]
 Formula: d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} \quad M = \left(\tfrac{x_1 + x_2}{2}, \tfrac{y_1 + y_2}{2}\right)
 Meaning: Distance is the Pythagorean theorem on a graph. The midpoint is the average of the two points.
 Example: From $(1, 2)$ to $(4, 6)$, the distance is 5 and the midpoint is $(2.5, 4)$.
 Trap: Subtracting for the midpoint. Add, then halve.
+LEVEL: Extra
 TERM: Unit circle [Memorize]
 Formula: (\cos\theta, \sin\theta)
 Meaning: On a circle with radius 1, cosine is the $x$-value and sine is the $y$-value.
 Example: $\sin 150^\circ = \frac{1}{2}$ and $\cos 150^\circ = -\frac{\sqrt{3}}{2}$.
 Trap: Losing the sign. To the left of the $y$-axis, cosine is negative.
+TERM: Angles beyond one full turn [Memorize]
+Formula: \sin(\theta + 2\pi) = \sin\theta \quad \cos(\theta + 2\pi) = \cos\theta
+Meaning: A full turn brings you back to the same place, so subtract $2\pi$ (or $360^\circ$) until the angle is familiar.
+Example: $\sin\frac{13\pi}{6} = \sin\frac{\pi}{6} = \frac{1}{2}$
+Trap: Subtracting $\pi$ instead of $2\pi$. Half a turn changes the sign of sine and cosine.
+TERM: Height to the hypotenuse
+Meaning: The height from the right angle splits a right triangle into two smaller ones. All three triangles are similar.
+Example: Legs 6 and 8, hypotenuse 10. The area is 24, so $\frac{1}{2} \times 10 \times h = 24$ and $h = 4.8$.
+Trap: Matching the wrong sides. Mark the equal angles first, then write the ratios.
 
 TOPIC: Circles | Equations, arcs and angles.
 LEVEL: Must
@@ -1006,11 +1090,6 @@ Formula: \frac{\theta}{360^\circ} \times 2\pi r
 Meaning: Part of the circumference, for a central angle $\theta$.
 Example: $90^\circ$ in a circle with $r = 8$: $\frac{1}{4} \times 16\pi = 4\pi$.
 Trap: Using the area formula. An arc is a length, so start from the circumference.
-TERM: Area of a sector [Memorize]
-Formula: \frac{\theta}{360^\circ} \times \pi r^2
-Meaning: Part of the circle’s area, like a slice of pizza.
-Example: $90^\circ$ in a circle with $r = 8$: $\frac{1}{4} \times 64\pi = 16\pi$.
-Trap: Giving the whole area, or mixing it up with arc length.
 LEVEL: Good
 TERM: Central and inscribed angles [Memorize]
 Formula: \text{inscribed angle} = \tfrac{1}{2} \times \text{central angle}
@@ -1021,20 +1100,25 @@ TERM: Tangent to a circle
 Meaning: A line that touches the circle at one point. It is perpendicular to the radius there.
 Example: Radius 5 and tangent length 12: the outside point is $\sqrt{25 + 144} = 13$ from the center.
 Trap: Missing the right angle, which lets you use the Pythagorean theorem.
-TERM: Finding the center by completing the square
-Meaning: Complete the square for $x$ and for $y$ to get the usual circle equation.
-Example: $x^2 + y^2 - 6x + 4y - 3 = 0$ becomes $(x - 3)^2 + (y + 2)^2 = 16$.
-Trap: Forgetting to add 9 and 4 to the other side too.
 TERM: Arc length in radians [Memorize]
 Formula: s = r\theta
 Meaning: A shorter formula that works when the angle is in radians.
 Example: $r = 6$ and $\theta = \frac{2\pi}{3}$ give $s = 4\pi$.
 Trap: Using it with degrees.
+TERM: Area of a sector [Memorize]
+Formula: \frac{\theta}{360^\circ} \times \pi r^2
+Meaning: Part of the circle’s area, like a slice of pizza.
+Example: $90^\circ$ in a circle with $r = 8$: $\frac{1}{4} \times 64\pi = 16\pi$.
+Trap: Giving the whole area, or mixing it up with arc length.
 LEVEL: Extra
 TERM: Inside, on or outside a circle
 Meaning: Put the point into the left side of the circle’s equation and compare it with $r^2$.
 Example: For $x^2 + y^2 = 25$, the point $(3, 3)$ gives 18. Since $18 < 25$, it is inside.
 Trap: Comparing 18 with the radius (5) instead of $r^2$ (25).
+TERM: Finding the center by completing the square
+Meaning: Complete the square for $x$ and for $y$ to get the usual circle equation.
+Example: $x^2 + y^2 - 6x + 4y - 3 = 0$ becomes $(x - 3)^2 + (y + 2)^2 = 16$.
+Trap: Forgetting to add 9 and 4 to the other side too.
 </script>
 <!-- ================= No need to touch anything below ================= -->
 
