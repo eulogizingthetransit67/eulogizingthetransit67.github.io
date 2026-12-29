@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SAT Math Terms and Formulas · Aulia Rachman</title>
+<meta name="description" content="SAT Math terms and formulas, each with a plain meaning, a worked example and a common trap." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="vendor/katex/katex.min.css" />
+<style>
+/* Same brand as index.html: Biru Aman, Biru Cerah, rainbow accents, Fredoka + PT Sans */
+:root{
+  color-scheme:light dark;
+  --biru-aman:#1E468E;
+  --biru-cerah:#3381C3;
+  --bg:light-dark(#F4F8FD,#0E1B33);
+  --card:light-dark(#FFFFFF,#16284A);
+  --ink:light-dark(#14264A,#EEF4FF);
+  --muted:light-dark(#4D6283,#A9BDDD);
+  --line:light-dark(#DCE6F5,#24406D);
+  --accent:light-dark(#1E468E,#9CCBF5);
+  --no:light-dark(#B3261E,#FFB0A8);
+  --yes:light-dark(#1B6E3A,#8FE0AC);
+  --sat-bg:light-dark(#FFE9A8,#5A4700);
+  --sat-ink:light-dark(#4A3800,#FFE9A8);
+  --ielts-bg:light-dark(#D3F2DC,#134D2A);
+  --ielts-ink:light-dark(#0F4423,#C9F5D6);
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:var(--bar,140px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--biru-cerah);outline-offset:2px}
+h1,h2,h3{font-family:"Fredoka",sans-serif;font-weight:600;line-height:1.15;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+.band{background:linear-gradient(120deg,var(--biru-aman) 45%,var(--biru-cerah));color:#fff}
+.band .wrap{padding-top:18px;padding-bottom:30px}
+.band a{color:#fff;font-weight:700;font-size:15px;display:inline-block;padding:8px 0}
+.band h1{font-size:clamp(30px,6vw,46px);margin:14px 0 10px}
+.band p{max-width:56ch}
+.ray{height:6px;background:linear-gradient(90deg,#FF6B6B 0 16.6%,#FFA94D 0 33.3%,#FFD43B 0 50%,#69DB7C 0 66.6%,#4DABF7 0 83.3%,#B197FC 0)}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar input{flex:1 1 230px;height:44px;padding:0 14px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--muted);border-radius:12px}
+.bar input::placeholder{color:var(--muted);opacity:1}
+.set{display:flex;gap:6px;border:0}
+.set button,.reset{height:44px;padding:0 13px;font:700 15px/1 "PT Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer;white-space:nowrap}
+.set button:hover,.reset:hover{border-color:var(--biru-cerah)}
+.set button[aria-pressed=true]{background:var(--biru-aman);border-color:var(--biru-aman);color:#fff}
+.count{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.page{display:grid;grid-template-columns:210px 1fr;gap:40px;padding-top:28px;padding-bottom:60px}
+.toc{position:sticky;top:calc(var(--bar,80px) + 20px);align-self:start;max-height:calc(100vh - var(--bar,80px) - 40px);overflow:auto;font-size:15px}
+.toc summary{display:none}
+.toc a{display:block;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.toc a:hover{background:var(--card);color:var(--accent)}
+.toc a.off{color:var(--muted);opacity:.6}
+
+.key{display:grid;gap:6px;margin-bottom:36px}
+.key div{display:flex;gap:10px;align-items:baseline}
+.key dt{flex:none;width:62px;font-weight:700}
+.key dd{color:var(--muted)}
+
+section{margin-bottom:46px}
+section>h2{font-size:27px;margin-bottom:4px}
+.lead{color:var(--muted);max-width:62ch;margin-bottom:14px}
+.level{font-size:17px;color:var(--accent);margin:20px 0 8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 20px}
+.term{display:grid;grid-template-columns:190px 1fr;gap:4px 24px;padding:16px 0}
+.term+.term{border-top:1px solid var(--line)}
+.term:target{box-shadow:inset 4px 0 0 var(--biru-cerah);padding-left:14px}
+.term h5{font:600 18px/1.25 "Fredoka",sans-serif;overflow-wrap:break-word}
+.term h5 a{color:inherit;text-decoration:none}
+.term h5 a:hover{text-decoration:underline}
+.tags{display:flex;gap:5px;margin-top:6px}
+.tag{font-size:13px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px}
+.SAT{background:var(--sat-bg);color:var(--sat-ink)}
+.IELTS{background:var(--ielts-bg);color:var(--ielts-ink)}
+.body{max-width:62ch}
+.body p+p{margin-top:6px}
+.lab{font-weight:700;color:var(--muted)}
+.eg b{color:var(--accent)}
+.no{color:var(--no)}
+.yes{color:var(--yes)}
+
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:11px 18px;width:50%}
+th{font-size:15px;color:var(--muted)}
+td{border-top:1px solid var(--line)}
+.note{font-size:15px;color:var(--muted);margin-top:10px;max-width:66ch}
+ol.steps{padding-left:22px;max-width:64ch}
+ol.steps li+li{margin-top:8px}
+.panel.pad{padding:18px 20px}
+.panel h3{font-size:18px;margin-bottom:8px}
+.panel ol+h3,.panel p+h3{margin-top:20px}
+.fool{display:grid;gap:10px;list-style:none;max-width:66ch}
+.empty{padding:26px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:40px}
+.empty .reset{margin-top:12px;display:block}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--muted)}
+[hidden]{display:none!important}
+
+@media (max-width:820px){
+  .page{grid-template-columns:1fr;gap:22px;padding-top:18px}
+  .toc{position:static;max-height:none;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .toc summary{display:block;padding:12px 16px;font-weight:700;cursor:pointer}
+  .toc summary::after{content:"▾";float:right}
+  .toc[open] summary::after{content:"▴"}
+  .toc nav{padding:0 8px 10px}
+  .toc a{padding:10px 8px}
+  .term{grid-template-columns:1fr}
+  .term h5{display:inline}
+  .panel{padding:0 16px}
+}
+@media (max-width:520px){
+  .bar .wrap{gap:8px}
+  .bar input{flex-basis:100%}
+  .set{gap:4px}
+  .set button{padding:0 9px;font-size:14px;height:40px}
+  .bar .count{display:none}
+  th,td{padding:10px 14px}
+}
+@media print{
+  .bar,.toc,.band a{display:none}
+  .page{display:block}
+  .term{break-inside:avoid}
+  .band{color:#000;background:none}
+}
+
+/* SAT Math page */
+.band a.two{margin-left:18px}
+.Given{background:var(--sat-bg);color:var(--sat-ink)}
+.Memorize{background:var(--ielts-bg);color:var(--ielts-ink)}
+.Desmos{background:light-dark(#DCEBFB,#1F4675);color:light-dark(#1E468E,#D5E8FC)}
+#key{margin-bottom:36px}
+#key .key{margin:0}
+.key dt{width:88px}
+.domain{margin:0 0 20px;padding-top:6px;font-size:32px}
+.domain small{display:block;margin-top:4px;font:400 17px/1.4 "PT Sans",sans-serif;color:var(--muted)}
+section>h3.topic{font-size:24px;margin-bottom:4px}
+.tags{flex-wrap:wrap}
+.toc .dom{padding:14px 10px 4px;font-weight:700;color:var(--muted)}
+.toc .dom:first-child{padding-top:0}
+.formula{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:4px 0;font-size:1.12em}
+.katex{font-size:1.1em}
+.part{display:inline-block;margin-right:26px;padding:3px 0;max-width:100%}
+.fig{display:block;width:100%;max-width:310px;height:auto;margin:10px 0 6px;color:var(--ink)}
+.fig text{font:15px "PT Sans",sans-serif;fill:currentColor}
+.fig .ax{stroke:var(--muted);stroke-width:1.5;fill:none}
+.fig .ln{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-linejoin:round}
+.fig .dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.fig .dot{fill:var(--accent)}
+.fig .m{text-anchor:middle}
+.fig .e{text-anchor:end}
+table.small{width:auto;margin:10px 0;border:1px solid var(--line);font-size:16px}
+table.small th,table.small td{width:auto;padding:6px 14px;border:1px solid var(--line)}
+table.formulas td{vertical-align:middle}
+table.formulas td:first-child,table.formulas th:first-child{width:36%}
+code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+@media (max-width:520px){
+  .bar .all{display:none}
+  .domain{font-size:28px}
+  table.small th,table.small td{padding:6px 9px}
+  table.formulas{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← All my links</a> <a class="two" href="grammar.html">Grammar guide</a>
+    <h1>SAT Math terms and formulas</h1>
+    <p>Every term comes with a plain meaning, a worked example and a common trap. Start with the Must terms.</p>
+  </div>
+  <div class="ray"></div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="wrap" role="search">
+    <input id="q" type="search" placeholder="Search terms, e.g. slope" aria-label="Search SAT Math terms" autocomplete="off" />
+    <div class="set" role="group" aria-label="Level" data-set="level">
+      <button type="button" class="all" data-v="" aria-pressed="true">All</button>
+      <button type="button" data-v="Must" aria-pressed="false">Must</button>
+      <button type="button" data-v="Good" aria-pressed="false">Good</button>
+      <button type="button" data-v="Extra" aria-pressed="false">Extra</button>
+    </div>
+    <div class="set" role="group" aria-label="Formula type" data-set="tag">
+      <button type="button" data-v="Given" aria-pressed="false">Given</button>
+      <button type="button" data-v="Memorize" aria-pressed="false">Memorize</button>
+    </div>
+    <span class="count" id="count" role="status"></span>
+  </div>
+</div>
+
+<div class="wrap page">
+  <details class="toc" id="toc" open>
+    <summary>Jump to a topic</summary>
+    <nav aria-label="Topics" id="tocnav"></nav>
+  </details>
+
+  <main>
+    <div id="key">
+      <p class="lead">The Math section has 44 questions in 70 minutes, split into two 35-minute modules. You can use the built-in Desmos calculator and open a reference sheet at any time.</p>
+      <dl class="key">
+        <div><dt>Must</dt><dd>Everyone should know these.</dd></div>
+        <div><dt>Good</dt><dd>Learn these once the Must terms feel easy.</dd></div>
+        <div><dt>Extra</dt><dd>For harder questions and top scores.</dd></div>
+        <div><dt><span class="tag Given">Given</span></dt><dd>On the reference sheet, so you can look it up.</dd></div>
+        <div><dt><span class="tag Memorize">Memorize</span></dt><dd>Not on the reference sheet.</dd></div>
+        <div><dt><span class="tag Desmos">Desmos</span></dt><dd>The graphing calculator can help a lot.</dd></div>
+      </dl>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <p>No terms match. Try a shorter word, or clear the filters.</p>
+      <button type="button" class="reset" id="reset">Clear search and filters</button>
+    </div>
+
+    <div id="groups"></div>
+
+    <div id="more">
+      <section id="desmos-moves">
+        <h2>Five Desmos moves to practice</h2>
+        <p class="lead">Practice these before test day, so that the calculator saves you time.</p>
+        <div class="panel pad">
+          <ol class="steps">
+            <li><b>Solve an equation.</b> Type it as it is, such as <code>x^2-5x+6=0</code>. Each vertical line marks a solution.</li>
+            <li><b>Solve a system.</b> Type both equations and click where the graphs cross.</li>
+            <li><b>Find a vertex or an intercept.</b> Type the function and click the gray points on its graph.</li>
+            <li><b>Check equivalent expressions.</b> Graph <code>y=</code> each expression. If the curves lie exactly on top of each other, they match.</li>
+            <li><b>Fit a line to a table.</b> Add a table, then type <code>y_1~mx_1+b</code> to get the slope and intercept.</li>
+          </ol>
+          <p class="note">Desmos isn’t always faster. For a short equation, solving by hand often takes less time than typing.</p>
+        </div>
+      </section>
+
+      <section id="memorize-list">
+        <h2>Formulas to memorize</h2>
+        <p class="lead">These aren’t on the reference sheet. Cover the right side and test yourself.</p>
+        <div class="scroll"><table class="formulas" id="memTable"></table></div>
+      </section>
+
+      <section id="given-list">
+        <h2>Formulas you are given</h2>
+        <p class="lead">These are on the reference sheet. Knowing them by heart still saves time.</p>
+        <div class="scroll"><table class="formulas" id="givenTable"></table></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Exam format and topic weights: <a href="https://satsuite.collegeboard.org/k12-educators/about/alignment/math">College Board Math specifications</a>. All examples are original. This is an independent study guide, not made or endorsed by College Board.</p>
+  </div>
+</footer>
+
+<!-- ==================================================================
+   ✏️  EDIT THE TERMS IN THIS BOX.
+
+   Start each line with one of these words:
+     TERM: name [tags]      tags can be Given, Memorize or Desmos
+     Formula:               optional, in LaTeX, without dollar signs
+     Meaning:   Example:   Trap:
+   In Meaning, Example and Trap:
+     $x^2$        → shows math          \$5  → shows a dollar sign
+     *word*       → makes the word bold
+     {x wrong}    → shows it as wrong (✗)
+     {v right}    → shows it as right (✓)
+   The two formula lists at the end of the page update by themselves.
+   ================================================================== -->
+<script type="text/plain" id="TERMS">
+DOMAIN: Algebra | About 35% of the questions
+
+TOPIC: Linear equations in one variable | One unknown, no powers. Most questions ask you to solve, or to say how many solutions there are.
+LEVEL: Must
+TERM: Linear equation
+Meaning: An equation in which the variable has no exponent above 1. Do the same thing to both sides until the variable is alone.
+Example: $3x + 5 = 20$, so $3x = 15$ and $x = 5$.
+Trap: Stopping at $x$ when the question asks for something else. If it asks for $6x$, the answer is 30.
+TERM: Coefficient and constant
+Meaning: The coefficient is the number multiplying a variable. The constant is the number on its own.
+Example: In $7x - 4$, the coefficient is 7 and the constant is $-4$.
+Trap: Leaving the minus sign behind. The constant is $-4$, not 4.
+TERM: Distributive property [Memorize]
+Formula: a(b + c) = ab + ac
+Meaning: Multiply the number outside by everything inside the parentheses.
+Example: $-2(x - 3) = -2x + 6$
+Trap: Losing the sign on the second term: {x $-2(x - 3) = -2x - 6$}
+TERM: Number of solutions (one variable) [Memorize]
+Formula: a \ne c\text{: one} \quad a = c,\ b \ne d\text{: none} \quad a = c,\ b = d\text{: infinite}
+Meaning: For $ax + b = cx + d$: one solution if $a \ne c$. No solution if $a = c$ but $b \ne d$. Infinitely many if $a = c$ and $b = d$.
+Example: $2x + 3 = 2x + k$ has infinitely many solutions when $k = 3$, and none for any other $k$.
+Trap: Reading $x = 0$ as “no solution”. Zero is a number, so that is one solution.
+LEVEL: Good
+TERM: Turning words into an equation
+Meaning: “Per” or “each” usually marks the number that multiplies the variable. A one-time amount is the constant.
+Example: A taxi costs \$3 plus \$2 per km. A \$15 ride gives $3 + 2k = 15$, so $k = 6$ km.
+Trap: Reversing a subtraction. “5 less than $x$” is {v $x - 5$}, not {x $5 - x$}
+TERM: Equation with fractions
+Meaning: Multiply every term by the lowest common denominator to clear the fractions.
+Example: $\frac{x}{2} + \frac{x}{3} = 10$. Multiply by 6: $3x + 2x = 60$, so $x = 12$.
+Trap: Forgetting the side without a fraction: {x $3x + 2x = 10$}
+TERM: Solving for an expression
+Meaning: When the question asks for an expression, look for a way to build it directly from the equation.
+Example: If $4x + 2 = 10$, then $8x + 4 = 20$. Just double both sides.
+Trap: Always finding $x$ first. It works, but it takes longer and gives you more chances to slip.
+LEVEL: Extra
+TERM: Rearranging a formula
+Meaning: Solving for one letter while treating the other letters as numbers.
+Example: $P = 2l + 2w$ becomes $w = \frac{P - 2l}{2}$.
+Trap: Dividing only one term by 2: {x $w = P - l$} {v $w = \frac{P}{2} - l$}
+
+TOPIC: Lines and linear functions | A constant rate of change, shown as an equation, a table, a graph or a story.
+LEVEL: Must
+TERM: Slope [Memorize]
+Formula: m = \frac{y_2 - y_1}{x_2 - x_1}
+Meaning: How much $y$ changes when $x$ goes up by 1.
+Example: Through $(1, 2)$ and $(4, 11)$: $m = \frac{11 - 2}{4 - 1} = 3$.
+Trap: Changing the order in only one half: {x $\frac{11 - 2}{1 - 4} = -3$}
+TERM: Slope-intercept form [Memorize]
+Formula: y = mx + b
+Meaning: $m$ is the slope, and $b$ is the $y$-value where the line crosses the $y$-axis.
+Example: $y = -2x + 7$ has slope $-2$ and crosses the $y$-axis at $(0, 7)$.
+Trap: Reading the slope before $y$ is alone. In $2x + y = 7$, the slope is $-2$, not 2.
+TERM: Intercepts [Desmos]
+Meaning: The $x$-intercept is where $y = 0$. The $y$-intercept is where $x = 0$.
+Example: $3x + 4y = 12$ crosses the axes at $(4, 0)$ and $(0, 3)$.
+Trap: Setting the wrong variable to 0. For the $x$-intercept, make *y* zero.
+TERM: Slope and intercept in context
+Meaning: In a story, the slope is the rate and the $y$-intercept is the starting amount.
+Example: In $C = 25 + 10h$, \$25 is the starting fee and \$10 is the cost per hour.
+Trap: Swapping the two meanings. The number multiplying the variable is always the rate.
+TERM: Linear function
+Formula: f(x) = mx + b
+Meaning: A function that goes up or down by the same amount for each step in $x$.
+Example: If $f(2) = 7$ and $f(5) = 16$, then $m = \frac{9}{3} = 3$ and $f(x) = 3x + 1$.
+Trap: In a table where $x$ goes up by 3, the change in $y$ isn’t the slope yet. Divide it by 3.
+LEVEL: Good
+TERM: Point-slope form [Memorize]
+Formula: y - y_1 = m(x - x_1)
+Meaning: The quickest way to write a line from one point and the slope.
+Example: Through $(2, 5)$ with slope 3: $y - 5 = 3(x - 2)$, so $y = 3x - 1$.
+Trap: Changing the signs: {x $y + 5 = 3(x + 2)$}
+TERM: Standard form of a line [Memorize]
+Formula: Ax + By = C \quad m = -\frac{A}{B}
+Meaning: A form with both variables on one side. You can read the slope from it without rearranging.
+Example: $3x + 4y = 12$ has slope $-\frac{3}{4}$.
+Trap: Forgetting the minus sign, or flipping the fraction.
+TERM: Two amounts that make a total
+Formula: Ax + By = C
+Meaning: In a story, $Ax$ and $By$ are two parts that add up to the total $C$.
+Example: Child tickets cost \$5 and adult tickets cost \$8. Sales of \$200 give $5x + 8y = 200$.
+Trap: Mixing up number and money. $x$ is how many child tickets were sold; $5x$ is the money from them.
+TERM: Parallel lines [Memorize]
+Formula: m_1 = m_2
+Meaning: Lines with the same slope and different intercepts. They never meet.
+Example: $y = 2x + 1$ and $y = 2x - 5$
+Trap: If the intercepts match too, it is one line, not two parallel lines.
+TERM: Perpendicular lines [Memorize]
+Formula: m_1 \cdot m_2 = -1
+Meaning: Lines that meet at a right angle. Flip the slope and change its sign.
+Example: A line perpendicular to one with slope $\frac{2}{3}$ has slope $-\frac{3}{2}$.
+Trap: Doing only half the job: {x $\frac{3}{2}$} {x $-\frac{2}{3}$}
+LEVEL: Extra
+TERM: Horizontal and vertical lines
+Formula: y = k \qquad x = h
+Meaning: A horizontal line has slope 0. A vertical line has an undefined slope.
+Example: The horizontal line through $(3, 5)$ is $y = 5$. The vertical one is $x = 3$.
+Trap: Saying that a vertical line has slope 0.
+TERM: Shifting a line
+Meaning: Up or down changes the constant. Left or right changes $x$ inside the parentheses.
+Example: Shift $y = 2x + 1$ right 3: $y = 2(x - 3) + 1 = 2x - 5$.
+Trap: Moving the wrong way. Right 3 means $x - 3$, not $x + 3$.
+
+TOPIC: Systems of linear equations | Two equations that must be true at the same time.
+LEVEL: Must
+TERM: Solution of a system [Desmos]
+Meaning: The pair $(x, y)$ that makes both equations true. On a graph, it is where the lines cross.
+Example: $x + y = 10$ and $x - y = 4$ give $(7, 3)$.
+Trap: Answering with $x$ when the question asks for $y$, or for $x + y$.
+TERM: Substitution
+Meaning: Replace one variable with an equal expression from the other equation.
+Example: $y = 2x$ and $x + y = 9$: $x + 2x = 9$, so $x = 3$ and $y = 6$.
+Trap: Leaving out parentheses. Put $y = 2x + 1$ into $3x - y$: {x $3x - 2x + 1$} {v $3x - (2x + 1)$}
+TERM: Elimination
+Meaning: Add or subtract the equations so that one variable disappears.
+Example: $2x + 3y = 12$ and $2x - y = 4$. Subtract: $4y = 8$, so $y = 2$ and $x = 3$.
+Trap: Subtracting a negative: $3y - (-y)$ is $4y$, not $2y$.
+TERM: Number of solutions (system) [Memorize]
+Formula: \frac{a_1}{a_2} = \frac{b_1}{b_2} \ne \frac{c_1}{c_2} \;\Rightarrow\; \text{none}
+Meaning: Different slopes give one solution. Same slope with different intercepts gives none. The same line twice gives infinitely many.
+Example: $2x + 3y = 5$ and $4x + 6y = k$ have infinitely many solutions when $k = 10$, and none otherwise.
+Trap: Comparing only the $x$ and $y$ numbers. You need the constants to tell “none” from “infinitely many”.
+LEVEL: Good
+TERM: Word problem with two unknowns
+Meaning: Usually one equation counts things and the other adds up money, weight or time.
+Example: 20 tickets at \$5 or \$8 cost \$130: $x + y = 20$ and $5x + 8y = 130$, so $x = 10$ and $y = 10$.
+Trap: Putting the prices in the counting equation, or the total cost in both.
+TERM: Combining equations for an expression
+Meaning: Sometimes adding or subtracting the equations gives the answer without solving for each variable.
+Example: $3x + 2y = 11$ and $2x + 3y = 14$. Add them: $5x + 5y = 25$, so $x + y = 5$.
+Trap: Solving for $x$ and $y$ before checking what the question wants.
+LEVEL: Extra
+TERM: System with an unknown constant
+Meaning: Use the slopes to find the value that gives no solution or infinitely many.
+Example: $kx + 2y = 6$ and $3x + y = 5$ have no solution when $-\frac{k}{2} = -3$, so $k = 6$.
+Trap: Not checking the constants afterwards. If the two equations turn out to be the same line, there are infinitely many solutions.
+
+TOPIC: Linear inequalities | Like equations, but the answer is a range of values.
+LEVEL: Must
+TERM: Inequality symbols
+Meaning: “At least” is $\ge$. “At most” is $\le$. “More than” is $>$. “Fewer than” is $<$.
+Example: “She works at least 12 hours” is $h \ge 12$.
+Trap: Hearing “least” and writing “less than”. At least 12 means 12 *or more*.
+TERM: Solving an inequality
+Meaning: Solve it like an equation, but turn the sign around when you multiply or divide by a negative number.
+Example: $-3x + 4 < 10$, so $-3x < 6$ and $x > -2$.
+Trap: Turning the sign around when you only add or subtract. It stays the same then.
+TERM: Inequality from a story
+Meaning: Write the total with its limit, then ask whether the answer must be a whole number.
+Example: Books cost \$8 each plus \$5 delivery, and you have \$50: $8n + 5 \le 50$, so $n \le 5.625$. You can buy 5.
+Trap: Rounding 5.625 up to 6, which goes over the limit.
+LEVEL: Good
+TERM: Linear inequality in two variables [Desmos]
+Meaning: Its solutions are all the points on one side of a line. For $y >$ something, shade above; for $y <$, shade below.
+Example: Is $(0, 3)$ a solution of $y > 2x + 1$? $3 > 1$ is true, so yes.
+Trap: Counting points on a dashed line. With $<$ or $>$, the line itself isn’t included.
+TERM: System of inequalities [Desmos]
+Meaning: A solution must make every inequality true. On a graph, it is where the shaded areas overlap.
+Example: For $y \ge x$ and $y \le 4$, $(1, 3)$ works. $(5, 4)$ doesn’t, because $4 \ge 5$ is false.
+Trap: Testing a point in only one of the inequalities.
+LEVEL: Extra
+TERM: Compound inequality
+Meaning: Two inequalities written as one. Do each step to all three parts.
+Example: $-1 < 2x + 3 \le 9$ gives $-4 < 2x \le 6$, so $-2 < x \le 3$.
+Trap: Changing only the middle and one end.
+
+DOMAIN: Advanced Math | About 35% of the questions
+
+TOPIC: Equivalent expressions and polynomials | Rewriting an expression without changing its value.
+LEVEL: Must
+TERM: Like terms
+Meaning: Terms with the same variable and the same exponent. Only these can be added together.
+Example: $3x^2 + 5x - x^2 = 2x^2 + 5x$
+Trap: Adding unlike terms: {x $3x^2 + 5x = 8x^3$}
+TERM: Multiplying binomials (FOIL)
+Meaning: Multiply each term in the first parentheses by each term in the second.
+Example: $(x + 3)(x - 5) = x^2 - 2x - 15$
+Trap: Squaring each part separately: {x $(x + 3)^2 = x^2 + 9$} {v $(x + 3)^2 = x^2 + 6x + 9$}
+TERM: Greatest common factor (GCF)
+Meaning: Take out the largest factor that every term shares.
+Example: $6x^2 + 9x = 3x(2x + 3)$
+Trap: Losing a term that divides out completely: {x $3x^2 + 3x = 3x(x)$} {v $3x(x + 1)$}
+TERM: Factoring a trinomial
+Formula: x^2 + bx + c
+Meaning: Find two numbers that multiply to $c$ and add to $b$.
+Example: $x^2 - 7x + 12 = (x - 3)(x - 4)$
+Trap: Checking only the product. $-2$ and $-6$ also multiply to 12, but they add to $-8$.
+TERM: Difference of squares [Memorize]
+Formula: a^2 - b^2 = (a - b)(a + b)
+Meaning: A square minus a square always factors this way.
+Example: $9x^2 - 25 = (3x - 5)(3x + 5)$
+Trap: Using it for a sum. $x^2 + 25$ doesn’t factor with real numbers.
+TERM: Perfect square trinomial [Memorize]
+Formula: a^2 \pm 2ab + b^2 = (a \pm b)^2
+Meaning: A pattern worth spotting, because it turns three terms into one square.
+Example: $x^2 + 10x + 25 = (x + 5)^2$
+Trap: Forgetting the middle term when you expand it again.
+LEVEL: Good
+TERM: Zeros and factors [Memorize]
+Formula: p(a) = 0 \iff (x - a) \text{ is a factor}
+Meaning: A zero (or root) is a value of $x$ that makes the function 0. It is also an $x$-intercept.
+Example: $p(x) = (x - 2)(x + 5)$ has zeros 2 and $-5$.
+Trap: Copying the sign. The factor $(x + 5)$ gives the zero $-5$.
+TERM: Checking equivalent expressions [Desmos]
+Meaning: Expressions are equivalent if they match for every value of $x$. Try a number or graph both.
+Example: Is $(x + 2)^2 - 4$ equal to $x^2 + 4x$? At $x = 3$ both are 21, and the graphs are the same curve.
+Trap: Trusting a single number, especially 0 or 1. Different expressions can match there by chance.
+TERM: Simplifying a rational expression
+Meaning: Factor the top and bottom, then cancel factors they share.
+Example: $\frac{x^2 - 9}{x - 3} = \frac{(x - 3)(x + 3)}{x - 3} = x + 3$, for $x \ne 3$.
+Trap: Cancelling terms instead of factors: {x $\frac{x + 6}{x} = 6$}
+TERM: Adding rational expressions
+Meaning: Rewrite both fractions with a common denominator first.
+Example: $\frac{1}{x} + \frac{1}{2} = \frac{2 + x}{2x}$
+Trap: Adding tops and bottoms: {x $\frac{1}{x} + \frac{1}{2} = \frac{2}{x + 2}$}
+LEVEL: Extra
+TERM: Remainder theorem [Memorize]
+Formula: \text{remainder of } \frac{p(x)}{x - a} = p(a)
+Meaning: You can find the remainder by substituting, without long division.
+Example: For $p(x) = x^2 + 3x + 1$ divided by $x - 2$, the remainder is $p(2) = 11$.
+Trap: Using the wrong sign. For $x + 2$, find $p(-2)$.
+TERM: Comparing coefficients
+Meaning: If two polynomials are equal for all $x$, their matching coefficients are equal.
+Example: $(x + a)(x + 3) = x^2 + 8x + b$. Then $a + 3 = 8$, so $a = 5$ and $b = 15$.
+Trap: Stopping after the first unknown when the question asks for the other one, or for $a + b$.
+
+TOPIC: Quadratics | Equations with $x^2$ and their U-shaped graphs, called parabolas.
+LEVEL: Must
+TERM: Quadratic equation [Desmos]
+Formula: ax^2 + bx + c = 0
+Meaning: An equation whose highest power is $x^2$. Get 0 on one side, then factor or use the formula.
+Example: $x^2 - 5x + 6 = 0$ is $(x - 2)(x - 3) = 0$, so $x = 2$ or $x = 3$.
+Trap: Splitting it before one side is 0. From $(x - 1)(x - 2) = 6$, you can’t say that $x - 1 = 6$.
+TERM: Quadratic formula [Memorize]
+Formula: x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+Meaning: Solves any quadratic equation, even one that doesn’t factor.
+Example: $2x^2 + 3x - 2 = 0$: $x = \frac{-3 \pm \sqrt{25}}{4}$, so $x = \frac{1}{2}$ or $x = -2$.
+Trap: Dividing only the square root by $2a$. The whole top is divided.
+TERM: Vertex form [Memorize]
+Formula: y = a(x - h)^2 + k
+Figure: parabola
+Meaning: Shows the vertex $(h, k)$, the lowest or highest point of the parabola.
+Example: $y = 2(x - 3)^2 + 5$ has its vertex at $(3, 5)$, and its minimum value is 5.
+Trap: Copying the sign of $h$. In $(x + 3)^2$, $h$ is $-3$.
+TERM: Vertex from standard form [Memorize]
+Formula: x = -\frac{b}{2a}
+Meaning: Gives the $x$-value of the vertex. Substitute it to get the $y$-value.
+Example: $y = x^2 - 6x + 1$: $x = \frac{6}{2} = 3$ and $y = 9 - 18 + 1 = -8$.
+Trap: Giving $x$ when the question asks for the minimum or maximum *value*. That is $y$.
+TERM: Factored form [Memorize]
+Formula: y = a(x - r_1)(x - r_2)
+Meaning: Shows the $x$-intercepts $r_1$ and $r_2$. The vertex is halfway between them.
+Example: $y = (x - 1)(x - 7)$ crosses at 1 and 7, so its vertex is at $x = 4$, $y = -9$.
+Trap: Taking an intercept as the vertex.
+LEVEL: Good
+TERM: Standard form of a quadratic
+Formula: y = ax^2 + bx + c
+Meaning: $c$ is the $y$-intercept. The parabola opens up if $a > 0$ and down if $a < 0$.
+Example: $y = -x^2 + 4x + 5$ opens down and crosses the $y$-axis at $(0, 5)$.
+Trap: Reading $c$ as the maximum or minimum. It is only where $x = 0$.
+TERM: Discriminant [Memorize]
+Formula: b^2 - 4ac
+Meaning: Positive: two real solutions. Zero: exactly one. Negative: none.
+Example: $x^2 + 6x + k = 0$ has exactly one solution when $36 - 4k = 0$, so $k = 9$.
+Trap: Confusing “one solution” (equals 0) with “no real solutions” (less than 0).
+TERM: Completing the square
+Meaning: Turn standard form into vertex form by adding and subtracting $\left(\frac{b}{2}\right)^2$.
+Example: $x^2 + 8x + 3 = (x^2 + 8x + 16) - 16 + 3 = (x + 4)^2 - 13$
+Trap: Adding 16 without taking it away again.
+TERM: Quadratic in context
+Meaning: For a thrown object, the constant is the starting height and the vertex gives the highest point.
+Example: $h = -5t^2 + 20t + 2$ starts at 2 m. It is highest at $t = 2$ s, where $h = 22$ m.
+Trap: Mixing up *when* it is highest ($t$) and *how high* it goes ($h$).
+LEVEL: Extra
+TERM: Sum and product of solutions [Memorize]
+Formula: r_1 + r_2 = -\frac{b}{a} \qquad r_1 r_2 = \frac{c}{a}
+Meaning: Finds the sum or product of the solutions without solving.
+Example: For $2x^2 - 8x + 3 = 0$, the sum is 4 and the product is $\frac{3}{2}$.
+Trap: Forgetting the minus sign in the sum.
+
+TOPIC: Exponents and exponential functions | Repeated multiplication, and quantities that grow or shrink by a percentage.
+LEVEL: Must
+TERM: Exponent rules [Memorize]
+Formula: a^m a^n = a^{m+n} \quad \frac{a^m}{a^n} = a^{m-n} \quad (a^m)^n = a^{mn}
+Meaning: With the same base: multiply, add the exponents; divide, subtract them; power of a power, multiply them.
+Example: $x^3 \cdot x^4 = x^7$, but $(x^3)^4 = x^{12}$.
+Trap: Mixing up the rules: {x $x^3 \cdot x^4 = x^{12}$}
+TERM: Zero and negative exponents [Memorize]
+Formula: a^0 = 1 \qquad a^{-n} = \frac{1}{a^n}
+Meaning: A negative exponent means “one over”. Any nonzero number to the power 0 is 1.
+Example: $2^{-3} = \frac{1}{8}$ and $5^0 = 1$.
+Trap: Making the answer negative: {x $2^{-3} = -8$}
+TERM: Fractional exponents [Memorize]
+Formula: a^{\frac{m}{n}} = \sqrt[n]{a^m}
+Meaning: The bottom number is the root, and the top number is the power.
+Example: $8^{\frac{2}{3}} = (\sqrt[3]{8})^2 = 2^2 = 4$
+Trap: Multiplying by the fraction: {x $8^{\frac{2}{3}} = \frac{16}{3}$}
+TERM: Exponential function [Memorize]
+Formula: y = a \cdot b^x
+Meaning: $a$ is the starting value, and $b$ is what you multiply by each time.
+Example: $P = 500(1.2)^t$ starts at 500 and grows by 20% each time period.
+Trap: Reading 1.2 as 120% growth or 2% growth. Take away 1: $1.2 - 1 = 0.2$, which is 20%.
+TERM: Growth and decay [Memorize]
+Formula: y = a(1 \pm r)^t
+Meaning: Add the rate for growth and subtract it for decay. Write $r$ as a decimal.
+Example: An \$800 phone that loses 15% a year is worth $800(0.85)^2 = 578$ dollars after 2 years.
+Trap: Multiplying by the part that is lost: {x $800(0.15)^t$} {v $800(0.85)^t$}
+LEVEL: Good
+TERM: Simplifying radicals [Memorize]
+Formula: \sqrt{ab} = \sqrt{a} \cdot \sqrt{b}
+Meaning: Take out the largest perfect square.
+Example: $\sqrt{72} = \sqrt{36} \cdot \sqrt{2} = 6\sqrt{2}$
+Trap: Splitting a sum: {x $\sqrt{9 + 16} = 3 + 4$} {v $\sqrt{9 + 16} = 5$}
+TERM: Doubling time [Memorize]
+Formula: y = a \cdot 2^{\frac{t}{d}}
+Meaning: $d$ is how long it takes to double. The exponent counts how many times it has doubled.
+Example: 100 bacteria that double every 3 hours: after 12 hours, $100 \cdot 2^4 = 1600$.
+Trap: Multiplying by the time instead of dividing: {x $100 \cdot 2^{3t}$} {v $100 \cdot 2^{\frac{t}{3}}$}
+LEVEL: Extra
+TERM: Making the bases equal
+Meaning: If two powers with the same base are equal, their exponents are equal.
+Example: $4^x = 2^{x + 3}$ becomes $2^{2x} = 2^{x + 3}$, so $x = 3$.
+Trap: Comparing the exponents while the bases are still different.
+TERM: Compound interest [Memorize]
+Formula: A = P\left(1 + \frac{r}{n}\right)^{nt}
+Meaning: $n$ is how many times a year the interest is added.
+Example: \$1,000 at 6% a year, added monthly, for 2 years: $1000(1.005)^{24} \approx 1127.16$ dollars.
+Trap: Using $t$ as the exponent instead of $nt$.
+TERM: Changing the time unit of a rate
+Meaning: Rewrite the base with exponent rules to see the rate for a different period.
+Example: $(1.21)^t = (1.1)^{2t}$, so 21% a year is the same as 10% every half year.
+Trap: Dividing the percentage: half a year isn’t 10.5%.
+
+TOPIC: Functions and other nonlinear equations | Function notation, graphs, and equations with roots, fractions or absolute values.
+LEVEL: Must
+TERM: Function notation
+Meaning: $f(x)$ is the output when the input is $x$. Replace every $x$ with the input.
+Example: If $f(x) = x^2 - 3x$, then $f(-2) = (-2)^2 - 3(-2) = 10$.
+Trap: Confusing $f(5)$ with $f(x) = 5$. In the first, 5 is the input. In the second, it is the output.
+TERM: Reading a function’s graph
+Formula: f(a) = b \iff \text{point } (a, b)
+Meaning: Inputs are on the $x$-axis, and outputs are on the $y$-axis.
+Example: If the graph passes through $(3, 7)$, then $f(3) = 7$.
+Trap: To solve $f(x) = 3$, look for a *height* of 3, not for $x = 3$.
+TERM: Absolute value equation [Desmos]
+Meaning: The absolute value is the distance from 0, so the inside can be positive or negative.
+Example: $|2x - 1| = 7$ gives $2x - 1 = 7$ or $2x - 1 = -7$, so $x = 4$ or $x = -3$.
+Trap: Finding only one answer. Also, $|\ldots|$ can never equal a negative number.
+TERM: Radical equation [Desmos]
+Meaning: Get the square root alone, square both sides, then check each answer.
+Example: $\sqrt{x + 3} = x - 3$ gives $x = 6$ or $x = 1$. Only 6 works.
+Trap: Skipping the check. Squaring can create a false answer, called an extraneous solution.
+LEVEL: Good
+TERM: Rational equation
+Meaning: Multiply by the denominator to clear the fraction. The denominator can never be 0.
+Example: $\frac{6}{x - 1} = 3$ gives $6 = 3(x - 1)$, so $x = 3$.
+Trap: Keeping an answer that makes a denominator 0.
+TERM: System with a line and a curve [Desmos]
+Meaning: Set the two expressions for $y$ equal and solve. There can be 0, 1 or 2 solutions.
+Example: $y = x + 2$ and $y = x^2$ meet at $(2, 4)$ and $(-1, 1)$.
+Trap: Stopping at the $x$-values when the question asks for a point or for $y$.
+TERM: Function inside a function
+Meaning: Work from the inside out. The inner output becomes the outer input.
+Example: If $f(x) = 2x + 1$ and $g(x) = x^2$, then $f(g(3)) = f(9) = 19$.
+Trap: Doing them in the wrong order. $g(f(3)) = g(7) = 49$.
+TERM: Shifting a graph [Memorize]
+Formula: y = f(x - h) + k
+Meaning: Moves the graph right $h$ and up $k$.
+Example: $y = (x - 4)^2 + 1$ is $y = x^2$ moved right 4 and up 1.
+Trap: Going the wrong way sideways. $f(x + 4)$ moves *left* 4.
+LEVEL: Extra
+TERM: Domain
+Meaning: All the inputs a function allows. Avoid dividing by 0 and square roots of negative numbers.
+Example: $\sqrt{x - 5}$ needs $x \ge 5$. $\frac{1}{x - 2}$ needs $x \ne 2$.
+Trap: Leaving out the edge. $\sqrt{0}$ is fine, so 5 is included.
+TERM: Line that touches a parabola once
+Meaning: Set them equal, move everything to one side, and make the discriminant 0.
+Example: $y = x^2 + 2x + 5$ and $y = 4x + c$: $x^2 - 2x + 5 - c = 0$, so $4 - 4(5 - c) = 0$ and $c = 4$.
+Trap: Using the discriminant of the parabola alone, before you set the two equal.
+
+DOMAIN: Problem-Solving and Data Analysis | About 15% of the questions
+
+TOPIC: Ratios, rates and percentages | Comparing amounts and changing between units.
+LEVEL: Must
+TERM: Ratio
+Meaning: A comparison of two amounts.
+Example: Boys to girls is $3 : 5$ in a class of 40. That is 8 parts of 5 students, so 15 boys and 25 girls.
+Trap: Treating part-to-part as part-to-whole. Boys are $\frac{3}{8}$ of the class, not $\frac{3}{5}$.
+TERM: Proportion
+Formula: \frac{a}{b} = \frac{c}{d}
+Meaning: Two equal ratios. Cross-multiply to solve.
+Example: On a map, 2 cm is 5 km. Then 9 cm is $\frac{9 \times 5}{2} = 22.5$ km.
+Trap: Putting the units in different places. Keep cm on top on both sides, or on the bottom on both.
+TERM: Unit rate
+Meaning: The amount for one unit, such as km per hour or dollars per kg.
+Example: 180 km in 2.5 hours is $\frac{180}{2.5} = 72$ km per hour.
+Trap: Dividing the wrong way round. “Km per hour” means km ÷ hours.
+TERM: Unit conversion
+Meaning: Multiply by fractions equal to 1, so that the old units cancel.
+Example: $90 \text{ km/h} = \frac{90 \times 1000 \text{ m}}{3600 \text{ s}} = 25 \text{ m/s}$
+Trap: Forgetting to square for area: $1 \text{ m}^2$ is $10{,}000 \text{ cm}^2$, not 100.
+TERM: Percent of a number
+Meaning: Percent means “out of 100”. Change it to a decimal and multiply.
+Example: 15% of 80 is $0.15 \times 80 = 12$.
+Trap: Moving the decimal point wrongly. 0.5% is 0.005, not 0.5.
+TERM: Percent change [Memorize]
+Formula: \frac{\text{new} - \text{old}}{\text{old}} \times 100\%
+Meaning: How much something changed compared with where it started.
+Example: From 40 to 50 is $\frac{10}{40} = 25\%$ up. From 50 to 40 is $\frac{10}{50} = 20\%$ down.
+Trap: Dividing by the new number. Always divide by the *starting* number.
+TERM: Percent multiplier [Memorize]
+Formula: \text{new} = \text{old} \times (1 \pm r)
+Meaning: One multiplication gives the amount after a rise or a fall.
+Example: \$60 with 30% off is $60 \times 0.7 = 42$ dollars.
+Trap: Giving the discount instead of the price: {x $60 \times 0.3 = 18$}
+LEVEL: Good
+TERM: Percent changes in a row
+Meaning: Multiply the multipliers. Don’t add the percentages.
+Example: Up 20%, then down 20%: $1.2 \times 0.8 = 0.96$, a 4% fall.
+Trap: Thinking that the two changes cancel out.
+TERM: Working back from a percentage
+Meaning: Divide by the multiplier to find the original amount.
+Example: A bag costs \$42 after 30% off. The original price was $\frac{42}{0.7} = 60$ dollars.
+Trap: Adding the percentage back: {x $42 \times 1.3 = 54.60$}
+TERM: Percent more than, percent less than
+Meaning: The number after “than” is the base, so it counts as 100%.
+Example: “$a$ is 25% more than $b$” is $a = 1.25b$. If $b = 80$, then $a = 100$.
+Trap: Assuming that it works backwards. Here $b$ is 20% less than $a$, not 25%.
+LEVEL: Extra
+TERM: Density [Memorize]
+Formula: \text{density} = \frac{\text{mass}}{\text{volume}}
+Meaning: How much there is in each unit of space. Population density is people ÷ area.
+Example: $50 \text{ cm}^3$ of aluminum at $2.7 \text{ g/cm}^3$ has a mass of $50 \times 2.7 = 135$ g.
+Trap: Dividing when you should multiply. Let the units tell you what to do.
+
+TOPIC: One-variable data | Describing the center and spread of a list of numbers.
+LEVEL: Must
+TERM: Mean (average) [Memorize]
+Formula: \text{mean} = \frac{\text{sum}}{\text{number of values}}
+Meaning: Add everything, then divide by how many there are.
+Example: The mean of 4, 6 and 11 is $\frac{21}{3} = 7$.
+Trap: Forgetting the reverse: sum = mean × number. Many questions need that instead.
+TERM: Median
+Meaning: The middle value when the numbers are in order. With an even count, average the middle two.
+Example: 3, 5, 8, 10 has median $\frac{5 + 8}{2} = 6.5$.
+Trap: Not putting the numbers in order first.
+TERM: Range [Memorize]
+Formula: \text{range} = \text{maximum} - \text{minimum}
+Meaning: The distance from the smallest value to the largest.
+Example: 3, 5, 8, 10 has range $10 - 3 = 7$.
+Trap: Giving the two end values instead of the difference.
+TERM: Standard deviation
+Meaning: How far the values usually are from the mean. The SAT asks you to compare it, not to calculate it by hand.
+Example: 4, 5, 6 has a smaller standard deviation than 1, 5, 9.
+Trap: Thinking that bigger numbers mean a bigger standard deviation. Only the spread matters.
+TERM: Outlier
+Meaning: A value far away from the rest. It pulls the mean but hardly moves the median.
+Example: 2, 3, 4, 5, 6 has mean 4 and median 4. Change 6 to 56: the mean is 14, but the median is still 4.
+Trap: Choosing the mean as the typical value when there is an outlier. The median describes the data better.
+LEVEL: Good
+TERM: Missing value from a mean
+Meaning: Find the total first, then subtract what you know.
+Example: Five numbers have mean 12, so their sum is 60. If four of them add up to 50, the fifth is 10.
+Trap: Averaging the averages, or dividing by 4 instead of 5.
+TERM: Frequency table
+Meaning: Shows how many times each value appears. Multiply each value by its frequency to get the sum.
+Example: 1 appears 3 times, 2 appears 5 times and 3 appears 2 times. Mean: $\frac{3 + 10 + 6}{10} = 1.9$.
+Trap: Dividing by the number of rows (3) instead of the number of values (10).
+TERM: Box plot
+Figure: boxplot
+Meaning: Shows the minimum, first quartile (Q1), median, third quartile (Q3) and maximum.
+Example: In the picture, the median is 7, the range is $14 - 2 = 12$ and Q3 − Q1 is $11 - 5 = 6$.
+Trap: Thinking that a longer part holds more data. Each of the four parts holds about 25%.
+TERM: Histogram
+Meaning: Bars that show how many values fall in each interval.
+Example: A bar of height 6 over 10–20 means that 6 values are in that interval.
+Trap: Claiming an exact median or mean. You only know the interval, not the values.
+LEVEL: Extra
+TERM: Weighted mean
+Meaning: Combine groups by their totals, so that bigger groups count more.
+Example: 20 students average 70 and 30 students average 80: $\frac{1400 + 2400}{50} = 76$.
+Trap: Averaging the two averages: {x $\frac{70 + 80}{2} = 75$}
+TERM: Changing every value
+Meaning: Adding a number moves the mean and median but not the spread. Multiplying changes them all.
+Example: Add 5 to every score: the mean goes up by 5, and the range and standard deviation stay the same.
+Trap: Adding 5 to the standard deviation as well.
+
+TOPIC: Two-variable data | How two quantities move together.
+LEVEL: Must
+TERM: Scatterplot
+Figure: scatter
+Meaning: Each point shows two values for one person or thing. A rising pattern is a positive association; a falling one is negative.
+Example: In the picture, more hours of study go with higher scores.
+Trap: Saying that one thing *causes* the other. A pattern alone can’t prove that.
+TERM: Line of best fit [Desmos]
+Meaning: The line that follows the pattern most closely. Use it to predict.
+Example: With $y = 2.5x + 10$, the prediction at $x = 8$ is 30.
+Trap: Reading a nearby point instead of the line when the question says “predicted”.
+LEVEL: Good
+TERM: Slope of a line of best fit
+Meaning: The *predicted* change in $y$ for each extra 1 in $x$.
+Example: In $y = 2.5x + 10$, the score is predicted to rise by 2.5 points for each extra hour.
+Trap: Choosing an answer that says every student gains exactly 2.5 points.
+TERM: Actual and predicted values
+Meaning: A point above the line is higher than predicted. A point below it is lower.
+Example: Actual 34, predicted 30: the actual value is $34 - 30 = 4$ more than predicted.
+Trap: Measuring sideways. Compare the heights at the same $x$.
+TERM: Linear or exponential model
+Meaning: Linear adds the same amount each time. Exponential multiplies by the same number each time.
+Example: 5, 8, 11, 14 is linear. 5, 10, 20, 40 is exponential.
+Trap: “Grows by 5 *people* a year” is linear. “Grows by 5 *percent* a year” is exponential.
+LEVEL: Extra
+TERM: Predicting outside the data
+Meaning: A model is only reliable inside the range of the data it came from.
+Example: Ten weeks of plant growth can’t tell you its height in five years.
+Trap: Trusting a prediction because the equation gives a number.
+
+TOPIC: Probability and samples | Chance, and what a survey can really tell you.
+LEVEL: Must
+TERM: Probability [Memorize]
+Formula: P = \frac{\text{outcomes you want}}{\text{all outcomes}}
+Meaning: A number from 0 (impossible) to 1 (certain).
+Example: A bag has 3 red and 7 blue balls. The probability of red is $\frac{3}{10}$.
+Trap: Comparing part to part: {x $\frac{3}{7}$}
+TERM: Two-way table
+Figure: twoway
+Meaning: Sorts people or things by two features at once. Use the totals carefully.
+Example: The probability that a student walks to school is $\frac{22}{40} = \frac{11}{20}$.
+Trap: Using a row or column total when the question is about everyone.
+TERM: Conditional probability
+Meaning: The probability inside one group only. Look for “given that”, “of the” or “if … is chosen from”.
+Example: Given that the student is a girl, the probability that she walks is $\frac{12}{18} = \frac{2}{3}$ (same table).
+Trap: Dividing by the grand total: {x $\frac{12}{40}$}
+LEVEL: Good
+TERM: Random sample
+Meaning: Everyone in the population has an equal chance of being chosen. Then the result applies to that population.
+Example: A random sample of students at one school tells you about that school.
+Trap: Stretching the result to a bigger group, such as every student in the country.
+TERM: Estimating from a sample
+Meaning: Use the sample’s percentage for the whole population.
+Example: 30 of 200 people sampled cycle to work. In a town of 8,000, that suggests $0.15 \times 8000 = 1200$.
+Trap: Expecting an exact number. It is an estimate.
+TERM: Margin of error
+Meaning: How far the true population value could reasonably be from the sample result.
+Example: 62% with a margin of error of 3% means that the true value is plausibly between 59% and 65%.
+Trap: Applying it to individual people. A larger random sample usually makes the margin smaller.
+LEVEL: Extra
+TERM: Experiment or survey
+Meaning: Only an experiment with *random assignment* can show cause and effect.
+Example: Randomly giving half the volunteers a new diet lets you say whether the diet had an effect on them.
+Trap: Confusing it with random *selection*, which lets you apply the result to the population.
+
+DOMAIN: Geometry and Trigonometry | About 15% of the questions
+
+TOPIC: Area and volume | Many of these formulas are on the reference sheet, so practice choosing the right one.
+LEVEL: Must
+TERM: Area of a rectangle and a triangle [Given]
+Formula: A = lw \qquad A = \tfrac{1}{2}bh
+Meaning: The height must be perpendicular to the base.
+Example: A triangle with base 10 and height 6 has area $\frac{1}{2}(10)(6) = 30$.
+Trap: Using a slanted side as the height.
+TERM: Area and circumference of a circle [Given]
+Formula: A = \pi r^2 \qquad C = 2\pi r
+Meaning: Area is the space inside. Circumference is the distance around.
+Example: With $r = 5$, the area is $25\pi$ and the circumference is $10\pi$.
+Trap: Using the diameter as the radius. Halve it first.
+TERM: Volume of a box [Given]
+Formula: V = lwh
+Meaning: Length times width times height, for a rectangular prism.
+Example: A 3 by 4 by 5 box has volume 60.
+Trap: Mixing units, such as cm and m, in the same calculation.
+TERM: Volume of a cylinder [Given]
+Formula: V = \pi r^2 h
+Meaning: The area of the circular base times the height.
+Example: With $r = 3$ and $h = 10$, $V = 90\pi$.
+Trap: Forgetting to square the radius, or squaring the diameter.
+LEVEL: Good
+TERM: Volume of a cone, pyramid and sphere [Given]
+Formula: \tfrac{1}{3}\pi r^2 h \qquad \tfrac{1}{3}lwh \qquad \tfrac{4}{3}\pi r^3
+Meaning: A cone is a third of the matching cylinder. A pyramid is a third of the matching box.
+Example: A cone with $r = 3$ and $h = 4$ has volume $12\pi$. A sphere with $r = 3$ has volume $36\pi$.
+Trap: Leaving out the $\frac{1}{3}$, or using the slanted height.
+TERM: Surface area of a box [Memorize]
+Formula: SA = 2(lw + lh + wh)
+Meaning: The total area of all six faces.
+Example: For 3 by 4 by 5: $2(12 + 15 + 20) = 94$.
+Trap: Counting three faces instead of six.
+TERM: Scale factor [Memorize]
+Formula: \text{length} \times k \quad \text{area} \times k^2 \quad \text{volume} \times k^3
+Meaning: When every length is multiplied by $k$, area and volume grow faster.
+Example: Triple every side: the area is 9 times as big, and the volume is 27 times as big.
+Trap: Multiplying the area by 3 as well.
+TERM: Composite shape
+Meaning: Split the shape into simple parts, then add or subtract.
+Example: A 10 by 6 rectangle with a 2 by 3 corner cut out has area $60 - 6 = 54$.
+Trap: Counting an overlapping part twice.
+LEVEL: Extra
+TERM: Finding a length from a volume
+Meaning: Put what you know into the formula and solve for the missing length.
+Example: A cylinder with $V = 72\pi$ and $h = 8$: $r^2 = 9$, so $r = 3$.
+Trap: Stopping at $r^2$, or giving the radius when the question asks for the diameter (6).
+TERM: Area of an equilateral triangle [Memorize]
+Formula: A = \frac{\sqrt{3}}{4}s^2
+Meaning: A shortcut that comes from the 30-60-90 triangle.
+Example: With $s = 6$, $A = 9\sqrt{3}$.
+Trap: Using the side as the height: {x $\frac{1}{2}(6)(6) = 18$}
+
+TOPIC: Lines, angles and triangles | Angle facts, and shapes that match.
+LEVEL: Must
+TERM: Angles where lines cross
+Meaning: Opposite (vertical) angles are equal. Angles side by side on a straight line add up to $180^\circ$.
+Example: If one angle is $70^\circ$, the others are $110^\circ$, $70^\circ$ and $110^\circ$.
+Trap: Making side-by-side angles equal. That is only true at $90^\circ$.
+TERM: Parallel lines and a transversal
+Figure: parallel
+Meaning: When a line crosses two parallel lines, all the small angles are equal and all the big angles are equal.
+Example: If a small angle is $65^\circ$, every big angle is $180^\circ - 65^\circ = 115^\circ$.
+Trap: Using this when the lines only *look* parallel. The question must say so.
+TERM: Angles in a triangle [Given]
+Formula: A + B + C = 180^\circ
+Meaning: The three angles always add up to $180^\circ$.
+Example: Angles of $50^\circ$ and $60^\circ$ leave $70^\circ$.
+Trap: Judging an angle by how the picture looks. Some figures aren’t drawn to scale.
+TERM: Isosceles triangle
+Meaning: Two equal sides, and the angles opposite them are equal too.
+Example: If the angle between the equal sides is $40^\circ$, the other two are $\frac{180^\circ - 40^\circ}{2} = 70^\circ$ each.
+Trap: Choosing the wrong pair of equal angles. They are *opposite* the equal sides.
+TERM: Similar triangles
+Figure: similar
+Meaning: Same angles, different size. Matching sides have the same ratio.
+Example: In the picture, $\frac{3}{6} = \frac{5}{x}$, so $x = 10$.
+Trap: Pairing sides that don’t match. Follow the order of the letters: $ABC \sim DEF$ pairs $AB$ with $DE$.
+LEVEL: Good
+TERM: Exterior angle [Memorize]
+Formula: \text{exterior angle} = A + B
+Meaning: The angle outside a triangle when one side is extended. $A$ and $B$ are the two interior angles far from it.
+Example: If the two far angles are $50^\circ$ and $60^\circ$, the exterior angle is $110^\circ$.
+Trap: Adding the interior angle right next to it.
+TERM: Proving triangles similar (AA)
+Meaning: Two pairs of equal angles are enough. Look for shared angles and parallel lines.
+Example: A line parallel to one side of a triangle cuts off a smaller, similar triangle.
+Trap: Using one piece of a side instead of the whole side of the big triangle.
+TERM: Congruent triangles
+Meaning: Same shape and same size. SSS, SAS, ASA and AAS each prove it.
+Example: Two triangles with sides 5, 6 and 7 are congruent (SSS).
+Trap: Using AAA, which only proves similar, or SSA, which doesn’t prove it in general.
+TERM: Angles in a polygon [Memorize]
+Formula: (n - 2) \times 180^\circ
+Meaning: The sum of the interior angles of a shape with $n$ sides.
+Example: A hexagon has $4 \times 180^\circ = 720^\circ$. In a regular hexagon, each angle is $120^\circ$.
+Trap: Multiplying by $n$ instead of $n - 2$.
+LEVEL: Extra
+TERM: Triangle inequality [Memorize]
+Formula: |a - b| < c < a + b
+Meaning: Any side is shorter than the other two together.
+Example: With sides 5 and 8, the third side is between 3 and 13.
+Trap: Including 3 or 13. The triangle would be flat.
+
+TOPIC: Right triangles and trigonometry | Triangles with a $90^\circ$ angle, and the ratios of their sides.
+LEVEL: Must
+TERM: Pythagorean theorem [Given]
+Formula: a^2 + b^2 = c^2
+Meaning: $c$ is the hypotenuse, the longest side, opposite the right angle.
+Example: Legs 6 and 8 give $c = \sqrt{36 + 64} = 10$.
+Trap: Adding when you need a leg. With hypotenuse 10 and leg 6: $\sqrt{100 - 36} = 8$.
+TERM: Sine, cosine and tangent (SOH-CAH-TOA) [Memorize]
+Formula: \sin = \frac{\text{opp}}{\text{hyp}} \quad \cos = \frac{\text{adj}}{\text{hyp}} \quad \tan = \frac{\text{opp}}{\text{adj}}
+Figure: soh
+Meaning: Ratios of the sides, seen from one of the acute angles.
+Example: In the picture, $\sin A = \frac{3}{5}$, $\cos A = \frac{4}{5}$ and $\tan A = \frac{3}{4}$.
+Trap: Using the same “opposite” side for both angles. From angle $B$, the opposite side is 4.
+TERM: Special right triangles [Given]
+Formula: x,\; x,\; x\sqrt{2} \qquad x,\; x\sqrt{3},\; 2x
+Figure: special
+Meaning: The side ratios for 45-45-90 and 30-60-90 triangles.
+Example: In a 30-60-90 triangle with short leg 5, the hypotenuse is 10 and the long leg is $5\sqrt{3}$.
+Trap: Putting $2x$ on the long leg. It is the hypotenuse, opposite the right angle.
+LEVEL: Good
+TERM: Pythagorean triples [Memorize]
+Formula: 3\text{-}4\text{-}5 \quad 5\text{-}12\text{-}13 \quad 8\text{-}15\text{-}17 \quad 7\text{-}24\text{-}25
+Meaning: Whole-number sides that fit a right triangle. Multiples work too.
+Example: Legs 10 and 24 are $2 \times (5, 12)$, so the hypotenuse is 26.
+Trap: Forgetting that the largest number is always the hypotenuse. Sides 4 and 5 as *legs* don’t give 3.
+TERM: Sine and cosine of complementary angles [Memorize]
+Formula: \sin x^\circ = \cos(90 - x)^\circ
+Meaning: If two angles add up to $90^\circ$, the sine of one equals the cosine of the other.
+Example: $\sin 35^\circ = \cos 55^\circ$. If $\sin(2x)^\circ = \cos 30^\circ$ with $2x$ acute, then $2x + 30 = 90$ and $x = 30$.
+Trap: Making the angles equal. They add up to 90 instead.
+TERM: Trigonometry in similar triangles
+Meaning: Matching angles have the same sine, cosine and tangent, whatever the size of the triangle.
+Example: If $ABC \sim DEF$ and $\tan A = \frac{3}{4}$, then $\tan D = \frac{3}{4}$.
+Trap: Multiplying the ratio by the scale factor.
+TERM: Finding a side with trigonometry [Desmos]
+Meaning: Choose the ratio that uses the side you know and the side you want.
+Example: Hypotenuse 20 and angle $30^\circ$: the opposite side is $20 \sin 30^\circ = 10$.
+Trap: Having the calculator in the wrong mode. Check that Desmos is set to degrees before you type an angle in degrees.
+TERM: Radians and degrees [Given]
+Formula: 2\pi \text{ radians} = 360^\circ
+Meaning: Another unit for angles. Multiply degrees by $\frac{\pi}{180}$ to get radians.
+Example: $60^\circ = 60 \times \frac{\pi}{180} = \frac{\pi}{3}$
+Trap: Using $\frac{180}{\pi}$ by mistake. That turns radians into degrees.
+LEVEL: Extra
+TERM: Distance and midpoint [Memorize]
+Formula: d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} \quad M = \left(\tfrac{x_1 + x_2}{2}, \tfrac{y_1 + y_2}{2}\right)
+Meaning: Distance is the Pythagorean theorem on a graph. The midpoint is the average of the two points.
+Example: From $(1, 2)$ to $(4, 6)$, the distance is 5 and the midpoint is $(2.5, 4)$.
+Trap: Subtracting for the midpoint. Add, then halve.
+TERM: Unit circle [Memorize]
+Formula: (\cos\theta, \sin\theta)
+Meaning: On a circle with radius 1, cosine is the $x$-value and sine is the $y$-value.
+Example: $\sin 150^\circ = \frac{1}{2}$ and $\cos 150^\circ = -\frac{\sqrt{3}}{2}$.
+Trap: Losing the sign. To the left of the $y$-axis, cosine is negative.
+
+TOPIC: Circles | Equations, arcs and angles.
+LEVEL: Must
+TERM: Radius, diameter and chord
+Formula: d = 2r
+Figure: circle
+Meaning: A radius goes from the center to the circle. A chord joins two points on it. A diameter is a chord through the center.
+Example: With diameter 14, $r = 7$ and the area is $49\pi$.
+Trap: Putting 14 into $\pi r^2$.
+TERM: Equation of a circle [Memorize]
+Formula: (x - h)^2 + (y - k)^2 = r^2
+Meaning: The center is $(h, k)$ and the radius is $r$.
+Example: $(x - 2)^2 + (y + 3)^2 = 16$ has center $(2, -3)$ and radius 4.
+Trap: Saying that the radius is 16, or that the center is $(-2, 3)$.
+TERM: Arc length [Memorize]
+Formula: \frac{\theta}{360^\circ} \times 2\pi r
+Meaning: Part of the circumference, for a central angle $\theta$.
+Example: $90^\circ$ in a circle with $r = 8$: $\frac{1}{4} \times 16\pi = 4\pi$.
+Trap: Using the area formula. An arc is a length, so start from the circumference.
+TERM: Area of a sector [Memorize]
+Formula: \frac{\theta}{360^\circ} \times \pi r^2
+Meaning: Part of the circle’s area, like a slice of pizza.
+Example: $90^\circ$ in a circle with $r = 8$: $\frac{1}{4} \times 64\pi = 16\pi$.
+Trap: Giving the whole area, or mixing it up with arc length.
+LEVEL: Good
+TERM: Central and inscribed angles [Memorize]
+Formula: \text{inscribed angle} = \tfrac{1}{2} \times \text{central angle}
+Meaning: A central angle has its point at the center. An inscribed angle has its point on the circle. This is true when both open onto the same arc.
+Example: A central angle of $100^\circ$ gives an inscribed angle of $50^\circ$.
+Trap: Doubling the wrong one. Also remember: an inscribed angle on a diameter is $90^\circ$.
+TERM: Tangent to a circle
+Meaning: A line that touches the circle at one point. It is perpendicular to the radius there.
+Example: Radius 5 and tangent length 12: the outside point is $\sqrt{25 + 144} = 13$ from the center.
+Trap: Missing the right angle, which lets you use the Pythagorean theorem.
+TERM: Finding the center by completing the square
+Meaning: Complete the square for $x$ and for $y$ to get the usual circle equation.
+Example: $x^2 + y^2 - 6x + 4y - 3 = 0$ becomes $(x - 3)^2 + (y + 2)^2 = 16$.
+Trap: Forgetting to add 9 and 4 to the other side too.
+TERM: Arc length in radians [Memorize]
+Formula: s = r\theta
+Meaning: A shorter formula that works when the angle is in radians.
+Example: $r = 6$ and $\theta = \frac{2\pi}{3}$ give $s = 4\pi$.
+Trap: Using it with degrees.
+LEVEL: Extra
+TERM: Inside, on or outside a circle
+Meaning: Put the point into the left side of the circle’s equation and compare it with $r^2$.
+Example: For $x^2 + y^2 = 25$, the point $(3, 3)$ gives 18. Since $18 < 25$, it is inside.
+Trap: Comparing 18 with the radius (5) instead of $r^2$ (25).
+</script>
+<!-- ================= No need to touch anything below ================= -->
+
+<script src="vendor/katex/katex.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const LEVELS = ["Must", "Good", "Extra"];
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const slug = s => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+  const tex = s => {
+    try { return katex.renderToString(s, { throwOnError: false }); }
+    catch { return `<code>${esc(s)}</code>`; }
+  };
+  /* a formula with several parts can wrap between them */
+  const formula = s => s.split(/\s*\\q?quad\s*/).map(p => `<span class="part">${tex("\\displaystyle " + p)}</span>`).join(" ");
+  /* $math$ first, so its braces and stars are left alone */
+  const fmt = s => {
+    const math = [];
+    s = s.replace(/\\\$/g, "\u0001").replace(/\$(.+?)\$/g, (_, m) => `\u0002${math.push(tex(m)) - 1}\u0003`);
+    return esc(s)
+      .replace(/\{x (.*?)\}/g, '<span class="no">✗&nbsp;$1</span>')
+      .replace(/\{v (.*?)\}/g, '<span class="yes">✓&nbsp;$1</span>')
+      .replace(/\*(.+?)\*/g, "<b>$1</b>")
+      .replace(/\u0002(\d+)\u0003/g, (_, i) => math[i])
+      .replace(/\u0001/g, "$");
+  };
+  const plain = s => s.replace(/[\\${}*^_]/g, "").replace(/[’‘]/g, "'").toLowerCase();
+
+  /* simple pictures, used by "Figure:" lines */
+  const svg = (w, h, label, body, top = 0) => `<svg class="fig" viewBox="0 ${top} ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
+  const T = (x, y, s, c = "") => `<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+  const P = (d, c = "ln") => `<path d="${d}" class="${c}"/>`;
+  const D = (x, y) => `<circle cx="${x}" cy="${y}" r="4" class="dot"/>`;
+  const FIGURES = {
+    parabola: svg(290, 170, "A parabola with its vertex at (h, k) halfway between the two x-intercepts",
+      P("M20 90H270M36 10V160", "ax") + P("M130 12V150", "dash") + P("M60 20Q130 240 200 20") +
+      D(87.7, 90) + D(172.3, 90) + D(130, 130) + T(80, 108, "r₁", "e") + T(181, 108, "r₂") + T(142, 146, "vertex (h, k)") + T(137, 24, "x = h")),
+    boxplot: svg(250, 110, "A box plot with minimum 2, first quartile 5, median 7, third quartile 11 and maximum 14",
+      P("M20 80H244", "ax") + P("M48 35H90M174 35H216M48 24V46M216 24V46M90 15H174V55H90ZM118 15V55") +
+      [[2, "min"], [5, "Q1"], [7, "med"], [11, "Q3"], [14, "max"]].map(([v, n]) => P(`M${20 + v * 14} 76V84`, "ax") + T(20 + v * 14, 99, v, "m") + T(20 + v * 14, 72, n, "m")).join("")),
+    scatter: svg(280, 170, "A scatterplot with a rising pattern and a line of best fit",
+      P("M36 10V140H265", "ax") + P("M50 122L250 32") +
+      [[62, 108], [82, 118], [102, 92], [122, 98], [140, 72], [160, 84], [182, 54], [202, 64], [224, 36], [240, 46]].map(p => D(...p)).join("") +
+      T(150, 160, "Hours of study", "m") + `<text x="-75" y="22" class="m" transform="rotate(-90)">Score</text>`),
+    parallel: svg(290, 165, "Two parallel lines crossed by a third line, making small angles of 65 degrees and big angles of 115 degrees",
+      P("M30 50H265M30 110H265") + P("M100 155L168 10", "ax") +
+      [[149, 50], [121, 110]].map(([x, y]) => T(x + 15, y - 8, "65°") + T(x - 6, y - 8, "115°", "e") + T(x - 16, y + 20, "65°", "e") + T(x + 5, y + 20, "115°")).join("")),
+    similar: svg(280, 112, "Two similar triangles. The first has sides 3 and 5, and the matching sides of the second are 6 and x",
+      P("M30 125L48 94L90 125ZM140 125L176 63L260 125Z") +
+      T(32, 104, "3", "e") + T(60, 143, "5", "m") + T(151, 90, "6", "e") + T(200, 143, "x", "m") +
+      T(22, 140, "A", "m") + T(48, 86, "B", "m") + T(98, 140, "C", "m") + T(132, 140, "D", "m") + T(176, 55, "E", "m") + T(269, 140, "F", "m"), 38),
+    soh: svg(300, 170, "A right triangle with angle A. The opposite side is 3, the adjacent side is 4 and the hypotenuse is 5",
+      P("M30 130H170V25Z") + P("M158 130V118H170M58 130A28 28 0 0 0 52.4 113", "ax") +
+      T(18, 135, "A", "m") + T(178, 24, "B") + T(178, 140, "C") + T(100, 150, "4 (adjacent to A)", "m") + T(178, 82, "3 (opposite A)") + T(88, 72, "5 (hyp.)", "e")),
+    special: svg(300, 115, "A 45-45-90 triangle with sides x, x and x root 2, and a 30-60-90 triangle with sides x, x root 3 and 2x",
+      P("M15 120H95V40ZM150 120H254V60Z") + P("M85 120V110H95M244 120V110H254", "ax") +
+      T(55, 138, "x", "m") + T(101, 85, "x") + T(48, 72, "x√2", "e") + T(33, 115, "45°") + T(202, 138, "x√3", "m") + T(260, 95, "x") + T(196, 80, "2x", "e") + T(178, 116, "30°") + T(262, 62, "60°"), 32),
+    circle: svg(250, 175, "A circle showing a radius, a diameter and a chord",
+      `<circle cx="125" cy="85" r="72" class="ax"/>` + P("M53 85H197M125 85L161 22.6M69.8 131.3H180.2") + D(125, 85) +
+      T(88, 78, "diameter", "m") + T(150, 64, "radius") + T(125, 125, "chord", "m")),
+    twoway: `<table class="small"><thead><tr><th></th><th scope="col">Walks</th><th scope="col">Doesn’t</th><th scope="col">Total</th></tr></thead><tbody>` +
+      [["Girls", 12, 6, 18], ["Boys", 10, 12, 22], ["Total", 22, 18, 40]].map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("") + "</tbody></table>"
+  };
+
+  /* read the TERMS box */
+  const items = [], groups = [];
+  const nav = (cls, href, text) => {
+    const a = document.createElement(href ? "a" : "p");
+    if (href) a.href = "#" + href;
+    if (cls) a.className = cls;
+    a.textContent = text;
+    $("tocnav").append(a);
+    return a;
+  };
+  let topic, block, term, domain, level;
+  const done = () => {
+    if (!term) return;
+    const { name, tags, F, G, M, E, X } = term;
+    const el = document.createElement("article");
+    el.className = "term";
+    el.id = "t-" + slug(name);
+    el.innerHTML = `<div><h5><a href="#${el.id}">${esc(name)}</a></h5>` +
+      (tags.length ? `<div class="tags">${tags.map(t => `<span class="tag ${t}">${t}</span>`).join("")}</div>` : "") +
+      `</div><div class="body">` + (F ? `<div class="formula">${formula(F)}</div>` : "") +
+      `<p>${fmt(M || "")}</p>` + (FIGURES[G] || "") +
+      `<p class="eg"><span class="lab">Example:</span> ${fmt(E || "")}</p>` +
+      `<p><span class="lab">Trap:</span> ${fmt(X || "")}</p></div>`;
+    block.lastChild.append(el);
+    items.push({ el, name, F, level, tags, text: plain([name, topic.title, M, E, X, tags.join(" ")].join(" ")) });
+    term = null;
+  };
+  const KEYS = { Formula: "F", Figure: "G", Meaning: "M", Example: "E", Trap: "X" };
+  $("TERMS").textContent.split("\n").forEach(line => {
+    const m = line.trim().match(/^(\w+):\s*(.*)$/);
+    if (!m) return;
+    const [, k, v] = m;
+    if (KEYS[k]) { if (term) term[KEYS[k]] = v; return; }
+    done();
+    if (k === "DOMAIN") {
+      const [title, note] = v.split("|").map(s => s.trim());
+      const h = document.createElement("h2");
+      h.className = "domain";
+      h.id = slug(title);
+      h.innerHTML = `${esc(title)}<small>${esc(note || "")}</small>`;
+      $("groups").append(h);
+      domain = { h, link: nav("dom", "", title), topics: [] };
+      groups.push(domain);
+    } else if (k === "TOPIC") {
+      const [title, lead] = v.split("|").map(s => s.trim());
+      const sec = document.createElement("section");
+      sec.id = slug(title);
+      sec.innerHTML = `<h3 class="topic">${esc(title)}</h3><p class="lead">${fmt(lead || "")}</p>`;
+      $("groups").append(sec);
+      topic = { sec, title, blocks: [], link: nav("", sec.id, title) };
+      domain.topics.push(topic);
+    } else if (k === "LEVEL") {
+      level = v;
+      block = document.createElement("div");
+      block.innerHTML = `<h4 class="level">${v}</h4><div class="panel"></div>`;
+      topic.sec.append(block);
+      topic.blocks.push(block);
+    } else if (k === "TERM") {
+      const [, name, t] = v.match(/^(.*?)(?:\s*\[(.*)\])?$/);
+      term = { name, tags: t ? t.split(",").map(s => s.trim()) : [] };
+    }
+  });
+  done();
+  nav("dom", "", "Tools");
+  document.querySelectorAll("#more section").forEach(s => nav("", s.id, s.querySelector("h2").textContent));
+
+  /* formula lists, made from the terms above */
+  const list = (id, tag) => $(id).innerHTML =
+    `<thead><tr><th scope="col">Name</th><th scope="col">Formula</th></tr></thead><tbody>` +
+    items.filter(t => t.tags.includes(tag) && t.F).map(t => `<tr><td><a href="#${t.el.id}">${esc(t.name)}</a></td><td>${formula(t.F)}</td></tr>`).join("") + "</tbody>";
+  list("memTable", "Memorize");
+  list("givenTable", "Given");
+
+  /* search and filters */
+  const state = { level: "", tag: "" };
+  const has = el => !!el.querySelector(".term:not([hidden])");
+  function apply() {
+    const words = plain($("q").value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    items.forEach(t => {
+      const ok = (!state.level || t.level === state.level) && (!state.tag || t.tags.includes(state.tag)) && words.every(w => t.text.includes(w));
+      t.el.hidden = !ok;
+      if (ok) n++;
+    });
+    groups.forEach(d => {
+      d.topics.forEach(g => {
+        g.blocks.forEach(b => b.hidden = !has(b));
+        g.sec.hidden = g.link.hidden = !has(g.sec);
+      });
+      d.h.hidden = d.link.hidden = d.topics.every(g => g.sec.hidden);
+    });
+    $("count").textContent = words.length || state.level || state.tag ? `${n} of ${items.length} terms` : `${items.length} terms`;
+    $("empty").hidden = n > 0;
+    $("key").hidden = $("more").hidden = !!words.length;
+  }
+  function press() {
+    document.querySelectorAll(".set").forEach(s => s.querySelectorAll("button").forEach(b =>
+      b.setAttribute("aria-pressed", state[s.dataset.set] === b.dataset.v)));
+  }
+  function clear() {
+    state.level = state.tag = "";
+    $("q").value = "";
+    press();
+    apply();
+  }
+  /* after a filter change, bring the results back into view */
+  function toTop() {
+    const y = document.querySelector(".page").offsetTop - $("bar").offsetHeight;
+    if (scrollY > y) scrollTo(0, y);
+  }
+  document.querySelectorAll(".set button").forEach(b => b.addEventListener("click", () => {
+    const k = b.parentNode.dataset.set;
+    state[k] = state[k] === b.dataset.v ? "" : b.dataset.v;  /* press again to turn it off */
+    press();
+    apply();
+    toTop();
+  }));
+  $("q").addEventListener("input", () => { apply(); toTop(); });
+  $("reset").addEventListener("click", () => { clear(); $("q").focus(); });
+
+  /* links to a term or topic, even when a filter is hiding it */
+  function go() {
+    const el = location.hash && $(location.hash.slice(1));
+    if (!el) return;
+    if (el.closest("[hidden]")) clear();
+    el.scrollIntoView();
+  }
+  addEventListener("hashchange", go);
+
+  const size = () => document.documentElement.style.setProperty("--bar", $("bar").offsetHeight + 12 + "px");
+  addEventListener("resize", size);
+  const small = matchMedia("(max-width:820px)");
+  const fold = () => $("toc").open = !small.matches;
+  small.addEventListener("change", fold);
+  $("tocnav").addEventListener("click", () => { if (small.matches) $("toc").open = false; });
+
+  size();
+  fold();
+  apply();
+  go();
+  document.fonts?.ready.then(() => { size(); go(); });
+}
+</script>
+</body>
+</html>
