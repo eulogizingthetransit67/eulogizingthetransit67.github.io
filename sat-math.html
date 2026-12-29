@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SAT Math Terms and Formulas · Aulia Rachman</title>
-<meta name="description" content="SAT Math terms and formulas, each with a plain meaning, a worked example and a common trap." />
+<title>SAT Math Terms, Formulas and Desmos Skills · Aulia Rachman</title>
+<meta name="description" content="SAT Math terms, formulas and Desmos skills, each with a plain meaning, a worked example and a common trap." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -161,8 +161,17 @@ table.small th,table.small td{width:auto;padding:6px 14px;border:1px solid var(-
 table.formulas td{vertical-align:middle}
 table.formulas td:first-child,table.formulas th:first-child{width:36%}
 code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.type{margin:4px 0 12px}
+.type ol{list-style:none;margin:4px 0 0;padding:0}
+.type li{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;margin:0 0 6px}
+.looks{color:var(--muted);max-width:100%;overflow-x:auto;overflow-y:hidden}
+.type .tip{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.type code{display:inline-block;max-width:100%;padding:4px 10px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:520px){
   .bar .all{display:none}
+  .bar .wrap{column-gap:7px}
+  .bar .set{gap:3px}
+  .bar .set button{padding-left:4.5px;padding-right:4.5px;font-size:14px}
   .domain{font-size:28px}
   table.small th,table.small td{padding:6px 9px}
   table.formulas{font-size:15px}
@@ -174,8 +183,8 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 <header class="band">
   <div class="wrap">
     <a href="index.html">← All my links</a> <a class="two" href="grammar.html">Grammar guide</a>
-    <h1>SAT Math terms and formulas</h1>
-    <p>Every term comes with a plain meaning, a worked example and a common trap. Start with the Must terms.</p>
+    <h1>SAT Math terms, formulas and Desmos skills</h1>
+    <p>Every term and skill comes with a plain meaning, a worked example and a common trap. Start with the Must terms.</p>
   </div>
   <div class="ray"></div>
 </header>
@@ -189,9 +198,10 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
       <button type="button" data-v="Good" aria-pressed="false">Good</button>
       <button type="button" data-v="Extra" aria-pressed="false">Extra</button>
     </div>
-    <div class="set" role="group" aria-label="Formula type" data-set="tag">
+    <div class="set" role="group" aria-label="Type" data-set="tag">
       <button type="button" data-v="Given" aria-pressed="false">Given</button>
       <button type="button" data-v="Memorize" aria-pressed="false">Memorize</button>
+      <button type="button" data-v="Desmos" aria-pressed="false">Desmos</button>
     </div>
     <span class="count" id="count" role="status"></span>
   </div>
@@ -212,7 +222,7 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
         <div><dt>Extra</dt><dd>For harder questions and top scores.</dd></div>
         <div><dt><span class="tag Given">Given</span></dt><dd>On the reference sheet, so you can look it up.</dd></div>
         <div><dt><span class="tag Memorize">Memorize</span></dt><dd>Not on the reference sheet.</dd></div>
-        <div><dt><span class="tag Desmos">Desmos</span></dt><dd>The graphing calculator can help a lot.</dd></div>
+        <div><dt><span class="tag Desmos">Desmos</span></dt><dd>The graphing calculator can help a lot. See the <a href="#desmos-skills">Desmos skills</a>.</dd></div>
       </dl>
     </div>
 
@@ -224,24 +234,6 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
     <div id="groups"></div>
 
     <div id="more">
-      <section id="desmos-moves">
-        <h2>Eight Desmos moves to practice</h2>
-        <p class="lead">Practice these before test day, so that the calculator saves you time.</p>
-        <div class="panel pad">
-          <ol class="steps">
-            <li><b>Solve an equation.</b> Type it as it is, such as <code>x^2-5x+6=0</code>. Each vertical line marks a solution.</li>
-            <li><b>Solve a system.</b> Type both equations and click where the graphs cross.</li>
-            <li><b>Find a vertex or an intercept.</b> Type the function and click the gray points on its graph.</li>
-            <li><b>Check equivalent expressions.</b> Graph <code>y=</code> each expression. If the curves lie exactly on top of each other, they match.</li>
-            <li><b>Fit a line to a table.</b> Add a table, then type <code>y_1~mx_1+b</code> to get the slope and intercept.</li>
-            <li><b>Find an unknown constant.</b> Type the equation with its letter, such as <code>y=x^2+kx+9</code>, and add the slider for <code>k</code>. Drag it until the graph does what the question says, then check the value by hand.</li>
-            <li><b>Get statistics from a list.</b> Type <code>mean([4,6,11])</code> or <code>median([3,5,8,10])</code>.</li>
-            <li><b>Switch to degrees.</b> Desmos starts in radians. Open the graph settings and choose Degrees, then type <code>sin(30)</code> to check that you get 0.5.</li>
-          </ol>
-          <p class="note">Desmos isn’t always faster. For a short equation, solving by hand often takes less time than typing. If the answer must be exact, such as a root, a fraction or π, don’t rely on a rounded decimal.</p>
-        </div>
-      </section>
-
       <section id="typing-answers">
         <h2>Typing your own answer</h2>
         <p class="lead">About a quarter of the questions have no choices, so you type the answer yourself. A correct answer in the wrong form can lose the point.</p>
@@ -293,10 +285,13 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
    Start each line with one of these words:
      TERM: name [tags]      tags can be Given, Memorize or Desmos
      Formula:               optional, in LaTeX, without dollar signs
+     Type:                  optional, one line to type in Desmos (repeat for more lines).
+                            → is the right arrow key. Add || and LaTeX to show how it looks.
      Meaning:   Example:   Trap:
    In Meaning, Example and Trap:
      $x^2$        → shows math          \$5  → shows a dollar sign
      *word*       → makes the word bold
+     `y=2x`       → shows it as something to type
      {x wrong}    → shows it as wrong (✗)
      {v right}    → shows it as right (✓)
    The two formula lists at the end of the page update by themselves.
@@ -1119,6 +1114,177 @@ TERM: Finding the center by completing the square
 Meaning: Complete the square for $x$ and for $y$ to get the usual circle equation.
 Example: $x^2 + y^2 - 6x + 4y - 3 = 0$ becomes $(x - 3)^2 + (y + 2)^2 = 16$.
 Trap: Forgetting to add 9 and 4 to the other side too.
+
+DOMAIN: Desmos skills | The graphing calculator built into the test, open on every question
+
+TOPIC: Graphing and solving | Write the equation first, then let Desmos do the work. Clear old lines before the next question. In the lines to type, → means the right arrow key.
+LEVEL: Must
+TERM: Solve an equation by graphing [Desmos]
+Type: y=sqrt(x+3)
+Type: y=x-3
+Meaning: Type each side as its own `y=` line. Click where the graphs cross. The $x$-value is the solution.
+Example: These cross at $(6, 3)$, so the solution of $\sqrt{x + 3} = x - 3$ is $x = 6$.
+Trap: Answering 3. The $y$-value is only the size of both sides.
+TERM: Solve a system by clicking [Desmos]
+Type: 2x+3y=12
+Type: 2x-y=4
+Meaning: Type both equations exactly as they are. The point where they cross is the solution.
+Example: The lines cross at $(3, 2)$, so $x = 3$ and $y = 2$.
+Trap: Stopping there. If the question asks for $x + y$, the answer is 5.
+TERM: Click the vertex and intercepts [Desmos]
+Type: y=x^2-6x+1
+Meaning: Click the graph to see its gray points. They mark the vertex and the places where the graph crosses an axis.
+Example: The vertex is $(3, -8)$, so the minimum value is $-8$.
+Trap: Guessing from the grid. Click the point to read its exact position, and zoom out in case part of the graph is hidden.
+TERM: Count solutions on a graph [Desmos]
+Type: y=2x+3
+Type: y=x^2+4
+Meaning: Each crossing is one real solution. No crossing means no real solution.
+Example: These touch once, at $(1, 5)$, so there is exactly one solution.
+Trap: Trusting a close look. A line can nearly touch a curve, so confirm with the discriminant. And if you see only one line, check whether two are lying on top of each other.
+TERM: Shade an inequality [Desmos]
+Type: y>2x-1
+Type: y<=-x+5
+Type: (1,3)
+Meaning: Desmos shades the solutions of each inequality. The answer is in the overlap. Type a point to see whether it’s inside.
+Example: $(1, 3)$ is in the overlap, because $3 > 1$ and $3 \le 4$.
+Trap: Counting a point on a dashed line. Dashed means < or >, so the line itself isn’t included.
+TERM: Define a function once [Desmos]
+Type: f(x)=x^2-3x
+Type: g(x)=2x+1
+Type: f(-2)
+Type: f(g(1))
+Meaning: Give the function a name, then ask for any value you need.
+Example: $f(-2) = 10$. Also, $g(1) = 3$, so $f(g(1)) = f(3) = 0$.
+Trap: Typing `f` and `g` in the wrong order. $f(g(1))$ works out $g(1)$ first.
+TERM: Turn a decimal into a fraction [Desmos]
+Type: 3/8→+1/6 || \frac{3}{8} + \frac{1}{6}
+Meaning: Click the fraction button beside a decimal result to see it as a fraction. It can’t turn 1.414… into $\sqrt{2}$, so find roots and answers with $\pi$ by hand.
+Example: The result $0.541666\ldots$ becomes $\frac{13}{24}$.
+Trap: Forgetting the arrow key. Then $+\frac{1}{6}$ lands under the 3, and you get about 0.367.
+TERM: Switch to degrees [Desmos]
+Type: 20sin(30)
+Meaning: Desmos starts in radians. Open the graph settings (the wrench) and choose Degrees when the angle is in degrees.
+Example: In degrees, the result is 10.
+Trap: Not noticing. In radians you get about $-19.8$, and a side can’t be negative. Switch back for questions in radians.
+LEVEL: Good
+TERM: Compare two expressions [Desmos]
+Type: y=(x+2)^2-4
+Type: y=x^2+4x
+Meaning: Graph both. If one lies exactly on top of the other, they are equivalent.
+Example: Turn one graph off and on. The picture doesn’t change, so the expressions match.
+Trap: Deciding from one crossing. Different expressions can meet at a point or two.
+TERM: Graph a circle from any equation [Desmos]
+Type: x^2+y^2-6x+4y-3=0
+Meaning: No need to complete the square. Click the highest and lowest points. The center is halfway between them.
+Example: The points are $(3, 2)$ and $(3, -6)$, so the center is $(3, -2)$ and the radius is 4.
+Trap: Giving the distance between the two points as the radius. That is the diameter, 8.
+TERM: Limit a graph with braces [Desmos]
+Type: f(x)={x<0:2x+1,x>=0:x^2→}
+Type: f(-3)
+Type: y=x+4{x>2}
+Meaning: Braces hold a condition. Use them for a function with different rules, or to show only part of a graph.
+Example: $-3 < 0$, so Desmos uses the first rule: $f(-3) = 2(-3) + 1 = -5$.
+Trap: Using the wrong rule at the boundary. Check which part has the “or equal to”.
+TERM: Test factors and remainders [Desmos]
+Type: p(x)=x^3-4x^2+x+6
+Type: p(2)
+Type: p(1)
+Meaning: If $p(a) = 0$, then $x - a$ is a factor. If not, $p(a)$ is the remainder when you divide by $x - a$.
+Example: $p(2) = 0$, so $x - 2$ is a factor. $p(1) = 4$, so dividing by $x - 1$ leaves 4.
+Trap: Mixing up the sign. For the factor $x + 2$, test $p(-2)$.
+TERM: Test every choice at once [Desmos]
+Type: f(x)=x^2-7x
+Type: f([2,4,6,8])
+Meaning: Put the answer choices in square brackets. Desmos works them all out in order.
+Example: Which value makes $x^2 - 7x = 8$? The results are $-10, -12, -6, 8$, so it’s the last one, $x = 8$.
+Trap: Losing the order. The first result belongs to the first choice.
+LEVEL: Extra
+TERM: Rename a repeated expression [Desmos]
+Type: 3x+2y=24
+Type: x-y=3
+Meaning: When the same expressions appear twice, call one $x$ and the other $y$. Then solve the simpler system.
+Example: In $3(a + b) + 2(a - b) = 24$ and $(a + b) - (a - b) = 3$, let $x = a + b$ and $y = a - b$. The lines cross at $(6, 3)$, so $a + b = 6$.
+Trap: Forgetting what your letters mean. Here $x$ is $a + b$, not $a$.
+
+TOPIC: Unknown constants and regression | A tilde (~) asks Desmos to find the constants for you.
+LEVEL: Must
+TERM: Slider for a constant [Desmos]
+Type: y=x^2+kx+9
+Meaning: Desmos offers a slider for $k$. Click to add it. Move it until the graph does what the question says.
+Example: The parabola touches the $x$-axis once at $k = 6$ and at $k = -6$. If the question says $k > 0$, the answer is 6.
+Trap: Stopping at the first value that works, or trusting your eye. Check: $k^2 - 36 = 0$.
+TERM: Fit a line or curve to a table [Desmos]
+Type: y1~mx1+b || y_1 \sim mx_1 + b
+Type: y1~ab^x1 || y_1 \sim ab^{x_1}
+Meaning: Add a table and enter the data. Use the first line for a linear model, or the second for an exponential one.
+Example: For $(1, 5)$, $(2, 8)$ and $(3, 11)$, the first line gives $m = 3$ and $b = 2$, so $y = 3x + 2$.
+Trap: Typing = instead of ~, or $x$ instead of $x_1$. The names must match the table’s columns.
+LEVEL: Good
+TERM: Find constants in equivalent expressions [Desmos]
+Type: x1=[1...10] || x_1 = [1 \ldots 10]
+Type: 9x1^2+kx1+25~(3x1+p)^2→{p<0} || 9x_1^2 + kx_1 + 25 \sim (3x_1 + p)^2\{p < 0\}
+Meaning: The first line gives Desmos ten values of $x$ to test. The second finds the constants that make both sides match every time.
+Example: If $9x^2 + kx + 25 = (3x + p)^2$ and $p < 0$, Desmos gives $p = -5$ and $k = -30$, so $k + p = -35$.
+Trap: Leaving out `{p<0}`. Desmos then gives $p = 5$ and $k = 30$. That fits the equation but breaks the condition. By hand: $p^2 = 25$ and $k = 6p$.
+TERM: Use one point to find a constant [Desmos]
+Type: 21~a(4-1)^2+3
+Meaning: Put the point into the equation and write ~ instead of =. Desmos solves for the letter that is left.
+Example: $f(x) = a(x - 1)^2 + 3$ passes through $(4, 21)$, so $a = 2$.
+Trap: Stopping at $a$ when the question asks for something else, such as $f(0)$, which is 5.
+TERM: Use two facts at once [Desmos]
+Type: [5,21]~[a(1)^2+b,a(3)^2+b]
+Meaning: Put the known values in one list and the matching expressions in the other. Desmos finds constants that fit both.
+Example: $f(x) = ax^2 + b$ with $f(1) = 5$ and $f(3) = 21$ gives $a = 2$ and $b = 3$.
+Trap: Mixing the order. The first value must go with the first expression.
+LEVEL: Extra
+TERM: Check that a fit is exact [Desmos]
+Type: y1~mx1+b || y_1 \sim mx_1 + b
+Type: y1-(mx1+b) || y_1 - (mx_1 + b)
+Meaning: Regression always gives an answer, even when the model is wrong. For an exact rule, every difference must be 0.
+Example: For $(1, 2)$, $(2, 4)$ and $(3, 9)$, Desmos gives $m = 3.5$ and $b = -2$. The differences are $0.5, -1, 0.5$, so these points aren’t on a line.
+Trap: Treating a best fit as an exact rule. A tiny difference such as $10^{-10}$ is only rounding.
+TERM: Find a circle through three points [Desmos]
+Type: x1^2+y1^2→~ux1+vy1+w || x_1^2 + y_1^2 \sim ux_1 + vy_1 + w
+Meaning: Enter the points in a table. The center is $\left(\frac{u}{2}, \frac{v}{2}\right)$, and $r^2 = w + \frac{u^2}{4} + \frac{v^2}{4}$.
+Example: $(0, 0)$, $(6, 0)$ and $(0, 8)$ give $u = 6$, $v = 8$ and $w = 0$. The center is $(3, 4)$ and the radius is 5.
+Trap: Using $u$ and $v$ as the center. Halve them first.
+
+TOPIC: Data, percentages and points | Quick calculations, with less to work out by hand.
+LEVEL: Must
+TERM: Statistics from a list [Desmos]
+Type: A=[4,6,11]
+Type: mean(A)
+Type: median(A)
+Type: stdev(A)
+Meaning: Put the values in square brackets and name the list. They don’t need to be in order.
+Example: The mean is 7 and the median is 6. To compare the spread of two lists, use `stdev` on both.
+Trap: Missing a value. Count the values in your list before you trust the answer.
+TERM: Mean from a frequency table [Desmos]
+Type: total(x1*y1)/total(y1) || \frac{\text{total}(x_1 \cdot y_1)}{\text{total}(y_1)}
+Meaning: Put the values in the $x_1$ column and how often they appear in the $y_1$ column.
+Example: 1 appears 3 times, 2 appears 5 times and 3 appears 2 times. The mean is $\frac{19}{10} = 1.9$.
+Trap: Typing `mean(x1)`. That ignores the frequencies and gives 2.
+TERM: When to skip Desmos [Desmos]
+Meaning: Solve by hand when it takes one or two steps, when the answer is an expression with letters, or when you need an exact root or $\pi$.
+Example: If $4x + 2 = 10$, what is $8x + 4$? Double both sides: 20. Typing takes longer.
+Trap: Opening Desmos before you know what to look for. Decide what the question asks first.
+LEVEL: Good
+TERM: Type a percent question as it reads [Desmos]
+Type: 35%x=84 || 35\%\text{ of }x = 84
+Type: 110%(80%250) || 110\%\text{ of }(80\%\text{ of }250)
+Meaning: Type % and Desmos adds “of” for you. The amount after “of” is the whole. If there’s an $x$, the solution is a vertical line.
+Example: The first line gives $x = 240$. The second is 250 after a 20% cut and then a 10% rise, which is 220.
+Trap: Thinking that an empty graph means no solution. The line is at 240, so zoom out until you see it.
+LEVEL: Extra
+TERM: Distance and midpoint of two points [Desmos]
+Type: A=(1,2)
+Type: B=(4,6)
+Type: distance(A,B)
+Type: midpoint(A,B)
+Meaning: Name two points, then ask for the distance or the midpoint.
+Example: The distance is 5 and the midpoint is $(2.5, 4)$.
+Trap: Using the full distance as the radius when $A$ and $B$ are the ends of a diameter. Halve it first.
 </script>
 <!-- ================= No need to touch anything below ================= -->
 
@@ -1138,13 +1304,21 @@ Trap: Forgetting to add 9 and 4 to the other side too.
   /* $math$ first, so its braces and stars are left alone */
   const fmt = s => {
     const math = [];
-    s = s.replace(/\\\$/g, "\u0001").replace(/\$(.+?)\$/g, (_, m) => `\u0002${math.push(tex(m)) - 1}\u0003`);
+    s = s.replace(/\\\$/g, "\u0001").replace(/\$(.+?)\$/g, (_, m) => `\u0002${math.push(tex(m)) - 1}\u0003`)
+      .replace(/`(.+?)`/g, (_, c) => `\u0002${math.push(`<code>${esc(c)}</code>`) - 1}\u0003`);
     return esc(s)
       .replace(/\{x (.*?)\}/g, '<span class="no">✗&nbsp;$1</span>')
       .replace(/\{v (.*?)\}/g, '<span class="yes">✓&nbsp;$1</span>')
       .replace(/\*(.+?)\*/g, "<b>$1</b>")
       .replace(/\u0002(\d+)\u0003/g, (_, i) => math[i])
       .replace(/\u0001/g, "$");
+  };
+  /* reminders for lines that need a special key */
+  const tips = s => {
+    const t = [];
+    if (/→/.test(s)) t.push("→ means press the right arrow key.");
+    if (/\b[a-z]*[xy]1/.test(s)) t.push("Desmos makes the 1 small by itself.");
+    return t.length ? `<p class="tip">${t.join(" ")}</p>` : "";
   };
   const plain = s => s.replace(/[\\${}*^_]/g, "").replace(/[’‘]/g, "'").toLowerCase();
 
@@ -1197,18 +1371,22 @@ Trap: Forgetting to add 9 and 4 to the other side too.
   let topic, block, term, domain, level;
   const done = () => {
     if (!term) return;
-    const { name, tags, F, G, M, E, X } = term;
+    const { name, tags, F, G, M, E, X, C } = term;
     const el = document.createElement("article");
     el.className = "term";
     el.id = "t-" + slug(name);
     el.innerHTML = `<div><h5><a href="#${el.id}">${esc(name)}</a></h5>` +
       (tags.length ? `<div class="tags">${tags.map(t => `<span class="tag ${t}">${t}</span>`).join("")}</div>` : "") +
       `</div><div class="body">` + (F ? `<div class="formula">${formula(F)}</div>` : "") +
+      (C.length ? `<div class="type"><span class="lab">Type:</span><ol>${C.map(c => {
+        const [keys, looks] = c.split(" || ");
+        return `<li><code>${esc(keys)}</code>${looks ? `<span class="looks">${tex(looks)}</span>` : ""}</li>`;
+      }).join("")}</ol>${tips(C.join(" "))}</div>` : "") +
       `<p>${fmt(M || "")}</p>` + (FIGURES[G] || "") +
       `<p class="eg"><span class="lab">Example:</span> ${fmt(E || "")}</p>` +
       `<p><span class="lab">Trap:</span> ${fmt(X || "")}</p></div>`;
     block.lastChild.append(el);
-    items.push({ el, name, F, level, tags, text: plain([name, topic.title, M, E, X, tags.join(" ")].join(" ")) });
+    items.push({ el, name, F, level, tags, text: plain([name, topic.title, M, E, X, tags.join(" "), C.join(" ")].join(" ")) });
     term = null;
   };
   const KEYS = { Formula: "F", Figure: "G", Meaning: "M", Example: "E", Trap: "X" };
@@ -1216,6 +1394,7 @@ Trap: Forgetting to add 9 and 4 to the other side too.
     const m = line.trim().match(/^(\w+):\s*(.*)$/);
     if (!m) return;
     const [, k, v] = m;
+    if (k === "Type") { if (term) term.C.push(v); return; }
     if (KEYS[k]) { if (term) term[KEYS[k]] = v; return; }
     done();
     if (k === "DOMAIN") {
@@ -1243,7 +1422,7 @@ Trap: Forgetting to add 9 and 4 to the other side too.
       topic.blocks.push(block);
     } else if (k === "TERM") {
       const [, name, t] = v.match(/^(.*?)(?:\s*\[(.*)\])?$/);
-      term = { name, tags: t ? t.split(",").map(s => s.trim()) : [] };
+      term = { name, tags: t ? t.split(",").map(s => s.trim()) : [], C: [] };
     }
   });
   done();
