@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grammar Terms for SAT & IELTS · Aulia Rachman</title>
+<meta name="description" content="Every English grammar term worth knowing for the SAT and IELTS, each with a plain meaning, an example and a common trap." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+/* Same brand as index.html: Biru Aman, Biru Cerah, rainbow accents, Fredoka + PT Sans */
+:root{
+  color-scheme:light dark;
+  --biru-aman:#1E468E;
+  --biru-cerah:#3381C3;
+  --bg:light-dark(#F4F8FD,#0E1B33);
+  --card:light-dark(#FFFFFF,#16284A);
+  --ink:light-dark(#14264A,#EEF4FF);
+  --muted:light-dark(#4D6283,#A9BDDD);
+  --line:light-dark(#DCE6F5,#24406D);
+  --accent:light-dark(#1E468E,#9CCBF5);
+  --no:light-dark(#B3261E,#FFB0A8);
+  --yes:light-dark(#1B6E3A,#8FE0AC);
+  --sat-bg:light-dark(#FFE9A8,#5A4700);
+  --sat-ink:light-dark(#4A3800,#FFE9A8);
+  --ielts-bg:light-dark(#D3F2DC,#134D2A);
+  --ielts-ink:light-dark(#0F4423,#C9F5D6);
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:var(--bar,140px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--biru-cerah);outline-offset:2px}
+h1,h2,h3{font-family:"Fredoka",sans-serif;font-weight:600;line-height:1.15;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+.band{background:linear-gradient(120deg,var(--biru-aman) 45%,var(--biru-cerah));color:#fff}
+.band .wrap{padding-top:18px;padding-bottom:30px}
+.band a{color:#fff;font-weight:700;font-size:15px;display:inline-block;padding:8px 0}
+.band h1{font-size:clamp(30px,6vw,46px);margin:14px 0 10px}
+.band p{max-width:56ch}
+.ray{height:6px;background:linear-gradient(90deg,#FF6B6B 0 16.6%,#FFA94D 0 33.3%,#FFD43B 0 50%,#69DB7C 0 66.6%,#4DABF7 0 83.3%,#B197FC 0)}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar input{flex:1 1 230px;height:44px;padding:0 14px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--muted);border-radius:12px}
+.bar input::placeholder{color:var(--muted);opacity:1}
+.set{display:flex;gap:6px;border:0}
+.set button,.reset{height:44px;padding:0 13px;font:700 15px/1 "PT Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer;white-space:nowrap}
+.set button:hover,.reset:hover{border-color:var(--biru-cerah)}
+.set button[aria-pressed=true]{background:var(--biru-aman);border-color:var(--biru-aman);color:#fff}
+.count{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.page{display:grid;grid-template-columns:210px 1fr;gap:40px;padding-top:28px;padding-bottom:60px}
+.toc{position:sticky;top:calc(var(--bar,80px) + 20px);align-self:start;max-height:calc(100vh - var(--bar,80px) - 40px);overflow:auto;font-size:15px}
+.toc summary{display:none}
+.toc a{display:block;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.toc a:hover{background:var(--card);color:var(--accent)}
+.toc a.off{color:var(--muted);opacity:.6}
+
+.key{display:grid;gap:6px;margin-bottom:36px}
+.key div{display:flex;gap:10px;align-items:baseline}
+.key dt{flex:none;width:62px;font-weight:700}
+.key dd{color:var(--muted)}
+
+section{margin-bottom:46px}
+section>h2{font-size:27px;margin-bottom:4px}
+.lead{color:var(--muted);max-width:62ch;margin-bottom:14px}
+.level{font-size:17px;color:var(--accent);margin:20px 0 8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 20px}
+.term{display:grid;grid-template-columns:190px 1fr;gap:4px 24px;padding:16px 0}
+.term+.term{border-top:1px solid var(--line)}
+.term:target{box-shadow:inset 4px 0 0 var(--biru-cerah);padding-left:14px}
+.term h4{font:600 18px/1.25 "Fredoka",sans-serif;overflow-wrap:break-word}
+.term h4 a{color:inherit;text-decoration:none}
+.term h4 a:hover{text-decoration:underline}
+.tags{display:flex;gap:5px;margin-top:6px}
+.tag{font-size:13px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px}
+.SAT{background:var(--sat-bg);color:var(--sat-ink)}
+.IELTS{background:var(--ielts-bg);color:var(--ielts-ink)}
+.body{max-width:62ch}
+.body p+p{margin-top:6px}
+.lab{font-weight:700;color:var(--muted)}
+.eg b{color:var(--accent)}
+.no{color:var(--no)}
+.yes{color:var(--yes)}
+
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:11px 18px;width:50%}
+th{font-size:15px;color:var(--muted)}
+td{border-top:1px solid var(--line)}
+.note{font-size:15px;color:var(--muted);margin-top:10px;max-width:66ch}
+ol.steps{padding-left:22px;max-width:64ch}
+ol.steps li+li{margin-top:8px}
+.panel.pad{padding:18px 20px}
+.panel h3{font-size:18px;margin-bottom:8px}
+.panel ol+h3,.panel p+h3{margin-top:20px}
+.fool{display:grid;gap:10px;list-style:none;max-width:66ch}
+.empty{padding:26px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:40px}
+.empty .reset{margin-top:12px;display:block}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--muted)}
+[hidden]{display:none!important}
+
+@media (max-width:820px){
+  .page{grid-template-columns:1fr;gap:22px;padding-top:18px}
+  .toc{position:static;max-height:none;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .toc summary{display:block;padding:12px 16px;font-weight:700;cursor:pointer}
+  .toc summary::after{content:"▾";float:right}
+  .toc[open] summary::after{content:"▴"}
+  .toc nav{padding:0 8px 10px}
+  .toc a{padding:10px 8px}
+  .term{grid-template-columns:1fr}
+  .term h4{display:inline}
+  .panel{padding:0 16px}
+}
+@media (max-width:520px){
+  .bar .wrap{gap:8px}
+  .bar input{flex-basis:100%}
+  .set{gap:4px}
+  .set button{padding:0 9px;font-size:14px;height:40px}
+  .bar .count{display:none}
+  th,td{padding:10px 14px}
+}
+@media print{
+  .bar,.toc,.band a{display:none}
+  .page{display:block}
+  .term{break-inside:avoid}
+  .band{color:#000;background:none}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html">← All my links</a>
+    <h1>Grammar terms for SAT and IELTS</h1>
+    <p>Every term comes with a plain meaning, an example and the trap students fall into most. Start with the Must terms.</p>
+  </div>
+  <div class="ray"></div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="wrap" role="search">
+    <input id="q" type="search" placeholder="Search terms, e.g. comma splice" aria-label="Search grammar terms" autocomplete="off" />
+    <div class="set" role="group" aria-label="Level" data-set="level">
+      <button type="button" data-v="" aria-pressed="true">All</button>
+      <button type="button" data-v="Must" aria-pressed="false">Must</button>
+      <button type="button" data-v="Good" aria-pressed="false">Good</button>
+      <button type="button" data-v="Extra" aria-pressed="false">Extra</button>
+    </div>
+    <div class="set" role="group" aria-label="Exam" data-set="exam">
+      <button type="button" data-v="SAT" aria-pressed="false">SAT</button>
+      <button type="button" data-v="IELTS" aria-pressed="false">IELTS</button>
+    </div>
+    <span class="count" id="count" role="status"></span>
+  </div>
+</div>
+
+<div class="wrap page">
+  <details class="toc" id="toc" open>
+    <summary>Jump to a topic</summary>
+    <nav aria-label="Topics" id="tocnav"></nav>
+  </details>
+
+  <main>
+    <dl class="key" id="key">
+      <div><dt>Must</dt><dd>Everyone should know these.</dd></div>
+      <div><dt>Good</dt><dd>Learn these once the Must terms feel easy.</dd></div>
+      <div><dt>Extra</dt><dd>For teachers and anyone curious.</dd></div>
+      <div><dt><span class="tag SAT">SAT</span></dt><dd>Tested or named on the SAT.</dd></div>
+      <div><dt><span class="tag IELTS">IELTS</span></dt><dd>Useful for IELTS Writing or Speaking.</dd></div>
+    </dl>
+
+    <div class="empty" id="empty" hidden>
+      <p>No terms match. Try a shorter word, or clear the filters.</p>
+      <button type="button" class="reset" id="reset">Clear search and filters</button>
+    </div>
+
+    <div id="groups"></div>
+
+    <div id="more">
+      <section id="main-verb-test">
+        <h2>How to find the main verb</h2>
+        <p class="lead">Many SAT punctuation questions depend on counting independent clauses, and every independent clause needs its own main verb.</p>
+        <div class="panel pad">
+          <h3>Quick check</h3>
+          <p>The main verb usually isn’t an -ing word on its own, and usually doesn’t have “that” or “to” just before it. This is fast, but some sentences fool it.</p>
+          <h3>Full test</h3>
+          <ol class="steps">
+            <li><b>Change the time.</b> Add “yesterday” or “every day”. A verb that changes form is finite. Modals such as “can” and “must” always count as finite.</li>
+            <li><b>Cross out the dependent clauses,</b> including those with a hidden “that”. The finite verb left over is the main verb.</li>
+          </ol>
+          <p class="note">If two independent clauses are joined, each has its own main verb. With a helping verb, as in “is running”, treat the whole phrase as the main verb.</p>
+          <h3>Four sentences that fool the quick check</h3>
+          <ul class="fool" id="fool"></ul>
+        </div>
+      </section>
+
+      <section id="sat-names">
+        <h2>What the SAT calls it</h2>
+        <p class="lead">The formal names for terms we use in class.</p>
+        <div class="scroll"><table id="satTable"></table></div>
+        <p class="note">* Not yet confirmed in an official College Board document. Compare with the answer explanations in the College Board Question Bank.</p>
+      </section>
+
+      <section id="ielts-names">
+        <h2>What IELTS calls it</h2>
+        <p class="lead">These names come from the public IELTS Writing band descriptors.</p>
+        <div class="scroll"><table id="ieltsTable"></table></div>
+        <p class="note">Passives, conditionals and participle phrases arguably count as complex structures too.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Sources for the exam names: <a href="https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf">College Board Skills Insight</a> and <a href="https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf">IELTS Writing band descriptors</a>. This is an independent study guide, not made or endorsed by either exam.</p>
+  </div>
+</footer>
+
+<script>
+/* ==================================================================
+   ✏️  EDIT THE TERMS IN THIS BOX.
+
+   Each term is one line:
+     ["Term", "SI", "Meaning", "Example", "Trap"],
+   Second item:  "S" = SAT, "I" = IELTS, "SI" = both, "" = neither
+   In any text:  *word*       → highlights the word
+                 {x sentence} → shows it as wrong (✗)
+                 {v sentence} → shows it as right (✓)
+   Use curly quotes “ ” inside the text, and keep the commas
+   between lines!
+   ================================================================== */
+const GROUPS = [
+{ title: "Parts of speech", lead: "The job a single word does.",
+  Must: [
+    ["Noun", "", "A word for a person, place, thing or idea.", "The *teacher* praised her *honesty*.", "The same word can be a noun or a verb: “a *run*” but “I *run*”. Look at its job in the sentence."],
+    ["Pronoun", "S", "A word that stands in for a noun.", "Ana called because *she* was late.", "Leaving it unclear who is meant: {x When Ana met Sari, she was tired.} {v When Ana met Sari, Sari was tired.}"],
+    ["Verb", "S", "A word for an action, an event or a state.", "He *runs*, and she *seems* happy.", "Looking only for actions. “Is”, “seem” and “have” are verbs too."],
+    ["Adjective", "", "A word that describes a noun or pronoun.", "It was a *difficult* question.", "Mixing up -ed and -ing: {x I am boring in class.} {v I am bored in class.}"],
+    ["Adverb", "", "A word that describes a verb, an adjective, another adverb or a whole sentence.", "She spoke *very quietly*.", "Using an adjective for an action: {x She runs quick.} {v She runs quickly.}"],
+    ["Preposition", "", "A word that links a noun to the rest of the sentence, often for time, place or direction.", "The keys are *on* the table.", "A verb after a preposition takes -ing: {x interested in learn} {v interested in learning}"],
+    ["Conjunction", "S", "A word that joins words, phrases or clauses.", "I was tired, *but* I kept going.", "Using two for one link: {x Because it rained, so we left.} {v Because it rained, we left.}"],
+    ["Determiner / article", "I", "A word before a noun that shows which one or how many. The articles are “a”, “an” and “the”.", "*The* bus was late, so I took *a* taxi.", "Dropping the article: {x I am student.} {v I am a student.}"]
+  ],
+  Good: [
+    ["Auxiliary (helping) verb", "", "“Be”, “do”, “have” or a modal used with another verb to show tense, voice, a question or a negative.", "She *has* finished. *Did* you see it?", "Marking the past twice: {x Did you went?} {v Did you go?}"],
+    ["Modal verb", "I", "A helping verb for ability, possibility, advice or duty: can, could, may, might, must, shall, should, will, would.", "Sales *might* rise next year.", "Adding “to” or -s: {x She can to swim.} {x She cans swim.} {v She can swim.}"],
+    ["Quantifier", "I", "A word or phrase for how much or how many.", "*many* books, *much* water, *a few* ideas", "Matching it with the wrong noun: {x less people} {v fewer people}"]
+  ],
+  Extra: [
+    ["Interjection", "", "A word that shows a sudden feeling or reaction.", "*Oh*, I see. *Wow!*", "Fine in conversation, but out of place in an academic essay."],
+    ["Particle", "", "A small word that joins a verb to make a phrasal verb.", "Don’t give *up*.", "It looks like a preposition. In “ran up a bill”, “up” is a particle; in “ran up a hill”, it is a preposition."],
+    ["Content vs. function words", "", "Content words carry meaning (nouns, main verbs, adjectives, most adverbs). Function words hold the grammar together (articles, prepositions, helping verbs).", "The *cat slept* on the *sofa*. The highlighted words are content words.", "Stressing every word equally when speaking. English normally stresses the content words."]
+  ]
+},
+{ title: "Nouns, pronouns and determiners", lead: "Naming things, and pointing back to them clearly.",
+  Must: [
+    ["Singular / plural", "S", "One, or more than one.", "one *study*, two *studies*", "Forgetting the plural after “one of the”: {x one of the main reason} {v one of the main reasons}"],
+    ["Countable / uncountable", "I", "Countable nouns can be counted and made plural. Uncountable nouns can’t.", "three *chairs*, but some *furniture*", "Adding -s to an uncountable noun: {x informations, advices} {v information, advice}"],
+    ["Possessive noun", "S", "A noun with an apostrophe that shows belonging.", "the *student’s* book (one student), the *students’* books (several)", "Using an apostrophe for a plain plural: {x two book’s} {v two books}"],
+    ["Subject / object pronoun", "", "Subject pronouns do the verb (I, he, she, we, they). Object pronouns receive it (me, him, her, us, them).", "*She* called *him*.", "Getting it wrong in pairs: {x Me and Ana went.} {v Ana and I went.} Remove the other person to check."],
+    ["Possessive adjective", "S", "My, your, his, her, its, our or their before a noun.", "The company changed *its* name.", "“Its” shows belonging; “it’s” means “it is” or “it has”: {x The dog wagged it’s tail.} {v The dog wagged its tail.}"],
+    ["Antecedent", "S", "The noun that a pronoun points back to.", "*Ana* lost her keys. “Ana” is the antecedent of “her”.", "Choosing the nearest noun. The antecedent can be much earlier in the sentence, or in the sentence before."],
+    ["Pronoun-antecedent agreement", "S", "A pronoun matches its antecedent in number.", "*Each company* has *its* own rules.", "Using “they” for a single thing: {x The company moved their office.} {v The company moved its office.}"]
+  ],
+  Good: [
+    ["Collective noun", "S", "A singular noun for a group.", "The *team is* ready.", "Making it plural because a group has many people. American English, and so the SAT, normally treats it as singular. British English often allows both."],
+    ["Relative pronoun", "S", "Who, whom, whose, which or that, used to start a relative clause.", "the scientist *who* won the prize", "Confusing “whose” with “who’s” (who is): {x the girl who’s bag is red} {v the girl whose bag is red}"],
+    ["Reflexive pronoun", "", "A -self word, used when the subject and the object are the same person.", "She taught *herself* Korean.", "Using it to sound formal: {x Please contact Ana or myself.} {v Please contact Ana or me.}"],
+    ["Reciprocal pronoun", "", "“Each other” or “one another”, used when each person does the same thing to the other.", "They helped *each other*.", "“They helped themselves” means something different: each person helped only himself or herself."],
+    ["Demonstrative pronoun", "", "This, that, these or those, used to point at something.", "*These* are mine.", "Mismatching the number before a noun: {x this problems} {v these problems}"],
+    ["Indefinite pronoun", "", "A pronoun for no particular person or thing: everyone, someone, nothing, each.", "*Everyone is* here.", "Using a plural verb because it means many people: {x Everyone are here.} {v Everyone is here.}"],
+    ["Gerund", "", "An -ing form that works as a noun.", "*Swimming* is good exercise.", "Not every -ing word is a gerund. In “She is swimming”, it is part of the verb."]
+  ],
+  Extra: [
+    ["Genitive", "", "The form that shows belonging or a close link, made with ’s or “of”.", "the *teacher’s* desk, the end *of the road*", "Using “of” for a person’s belongings: {x the book of Ana} {v Ana’s book}"],
+    ["Case", "", "The form of a pronoun that shows its job: subject (he), object (him) or possessive (his).", "*Who* called? *Whom* did you call?", "Using “whom” just to sound formal: {x Whom is calling?} {v Who is calling?}"],
+    ["Nominalization", "I", "Turning a verb or adjective into a noun.", "“They *decided* quickly” becomes “Their *decision* was quick.”", "Overusing it. Too many of these nouns make a sentence heavy and hard to follow."],
+    ["Expletive / dummy subject", "", "“There” or “it” filling the subject position without real meaning.", "*There* are two reasons. *It* is raining.", "After “there”, the verb agrees with the noun that follows: {x There is two reasons.} {v There are two reasons.}"]
+  ]
+},
+{ title: "Verbs", lead: "The heart of every clause, and the key to SAT sentence boundaries.",
+  Must: [
+    ["Main verb (MV)", "S", "The finite verb of an independent clause.", "The dog that barks *is* old.", "Picking the first verb you see. “Barks” belongs to the dependent clause. Try the <a href=\"#main-verb-test\">main verb test</a>."],
+    ["Subject-verb agreement", "S", "A singular subject takes a singular verb, and a plural subject takes a plural verb.", "The *box* of pens *is* here.", "Agreeing with the nearest noun: {x The box of pens are here.}"],
+    ["Tense", "SI", "The verb form that shows time.", "She *moved* in 2019. She *lives* here now.", "Using the present perfect with a finished time: {x She has moved in 2019.} {v She moved in 2019.}"],
+    ["Infinitive (to V)", "", "The base form of a verb, usually with “to”.", "She wants *to leave*.", "Treating it as the main verb: {x The plan to leave early.} {v The plan is to leave early.}"],
+    ["-ing form (V-ing)", "", "The verb form ending in -ing. It can act as a noun, an adjective or part of a verb.", "*Running* helps me relax.", "Letting it stand alone as the verb: {x The dog running outside.} {v The dog is running outside.}"],
+    ["Past participle (V3)", "", "The third verb form, used in perfect tenses, in passives and to describe nouns.", "The letter *written* by Ana arrived.", "Regular ones look just like the past tense. In “the wall painted red”, “painted” describes the wall."],
+    ["Active / passive voice", "I", "Active: the subject does the action. Passive: the subject receives it (“be” + V3).", "Active: They *collected* the data. Passive: The data *were collected*.", "Dropping “be”: {x The data collected in May by the team.} {v The data were collected in May by the team.}"],
+    ["Conditional", "I", "A sentence about a condition and its result, often with “if”.", "If I *had* time, I *would help*.", "Putting “would” in the “if” part: {x If I would have time, I would help.}"]
+  ],
+  Good: [
+    ["Finite / nonfinite verb", "S", "A finite verb shows tense, or is a modal such as “can”, and can be the verb of a sentence. Nonfinite forms (to V, V-ing, V3) can’t do this alone.", "Finite: She *sings*. Nonfinite: *to sing*, *singing*, *sung*.", "Finite doesn’t always mean main verb. A dependent clause has a finite verb too."],
+    ["Aspect", "S", "How an action fits in time: simple, perfect or progressive.", "She *writes*. She *has written*. She *is writing*.", "Using the present perfect for something finished before a past point: {x By 2010, she has written two books.} {v By 2010, she had written two books.}"],
+    ["Transitive / intransitive", "", "A transitive verb needs an object. An intransitive verb doesn’t take one.", "She *raised* her hand. The sun *rose*.", "Adding a preposition to a transitive verb: {x We discussed about the plan.} {v We discussed the plan.}"],
+    ["Linking verb", "", "A verb that connects the subject to a description: be, seem, become, look, smell.", "The soup *smells* good.", "Following it with an adverb: {x The soup smells deliciously.} {v The soup smells delicious.}"],
+    ["Phrasal verb", "I", "A verb plus a small word, together meaning something new.", "She *turned down* the offer.", "When the verb can be split, a pronoun goes in the middle: {x Turn off it.} {v Turn it off.}"],
+    ["Stative verb", "", "A verb for a state, not an action: know, believe, own, belong.", "I *know* the answer.", "Using it in a progressive form: {x I am knowing the answer.}"]
+  ],
+  Extra: [
+    ["Mood", "", "The verb form that shows a statement or question (indicative), a command (imperative) or something wished for or demanded (subjunctive).", "She *is* here. *Be* here. I ask that she *be* here.", "Confusing mood with tense. “If I were you” looks past but is about now."],
+    ["Subjunctive", "", "A form for demands, suggestions and unreal situations.", "They insisted that he *leave*.", "Adding -s after “suggest” or “insist” when it is a demand: {x I suggest that she goes.} {v I suggest that she go.} “Should go” is also common in British English."],
+    ["Causative", "", "A pattern showing that you get someone else to do something.", "I *had* my laptop *repaired*.", "“I repaired my laptop” means that you did it yourself."],
+    ["Ditransitive verb", "", "A verb that takes two objects.", "She *gave* me a book.", "Not every verb allows this: {x Explain me the rule.} {v Explain the rule to me.}"],
+    ["Ergative verb", "", "A verb that works both ways: someone does it to a thing, or the thing just does it.", "She *opened* the door. The door *opened*.", "“Prices were increased” suggests that someone raised them. “Prices increased” simply reports the change."]
+  ]
+},
+{ title: "Jobs in the sentence", lead: "What each part does, whatever type of word it is.",
+  Must: [
+    ["Subject", "S", "Who or what the sentence is about. The verb agrees with it.", "The *results* of the test surprised us.", "Picking a noun inside a prepositional phrase. “Test” is not the subject here."],
+    ["Predicate", "", "The verb and everything that goes with it: what is said about the subject.", "The students *finished the test early*.", "Thinking that it is only the verb. It includes the objects and other details."],
+    ["Object", "", "The person or thing that receives the action, or that follows a preposition.", "She wrote *a letter*.", "Putting a comma between the verb and its object: {x She wrote, a letter.}"],
+    ["Complement", "", "A word or phrase needed to complete the meaning, often after a linking verb.", "She is *a doctor*.", "Confusing it with an object. The doctor doesn’t receive an action; “she” and “a doctor” are the same person."],
+    ["Modifier", "S", "A word, phrase or clause that describes something else in the sentence.", "The *old* house *by the river* was sold.", "Placing it too far from what it describes. See dangling and misplaced modifiers."]
+  ],
+  Good: [
+    ["Direct / indirect object", "", "The direct object receives the action. The indirect object is the person who gets the direct object.", "She gave *me* (indirect) *a book* (direct).", "Mixing the two word orders: {x She gave to me a book.} {v She gave a book to me.}"],
+    ["Subject complement", "", "A noun or adjective after a linking verb that describes the subject.", "The main problem is *the costs*.", "Making the verb agree with the complement: {x The main problem are the costs.}"],
+    ["Object of a preposition", "", "The noun or pronoun that follows a preposition.", "This is for *him*.", "Using a subject pronoun: {x between you and I} {v between you and me}"]
+  ],
+  Extra: [
+    ["Object complement", "", "A word or phrase that describes or renames the object.", "They elected her *president*.", "Confusing it with a second object. “Her” and “president” are the same person; in “gave her a book”, they aren’t."],
+    ["Adjunct", "", "An extra detail about time, place or manner that you can remove.", "She works *in the evening*.", "Not every detail can go. In “She put the keys on the table”, “on the table” is needed."],
+    ["Disjunct", "", "A word or phrase that comments on the whole sentence.", "*Frankly*, the plan failed.", "The same word can be an ordinary adverb. In “She spoke frankly”, it describes how she spoke."]
+  ]
+},
+{ title: "Phrases", lead: "Groups of words that work together but have no subject and finite verb of their own.",
+  Must: [
+    ["Noun phrase", "S", "A noun with all the words that belong to it.", "*The tall man in the blue shirt* is my uncle.", "The verb agrees with the head noun (“man”), not the last noun (“shirt”)."],
+    ["Verb phrase", "", "The main verb with its helping verbs. Some books also include the object and other details.", "She *has been studying*.", "Dropping part of it: {x She been studying.}"],
+    ["Prepositional phrase", "S", "A preposition and its object.", "The book *on the shelf* is mine.", "Using it as the subject: {x In the article states that prices rose.} {v The article states that prices rose.}"],
+    ["Appositive", "S", "A noun phrase that renames the noun beside it.", "Marie Curie, *a physicist*, won two Nobel Prizes.", "Using only one comma: {x Marie Curie, a physicist won two Nobel Prizes.} Before a name, a title takes no commas: “The physicist Marie Curie won…”"]
+  ],
+  Good: [
+    ["Participial phrase", "S", "A phrase that starts with a V-ing or V3 form and works as a describing phrase.", "*Built in 1900*, the bridge is still in use.", "The noun after the comma must be what the phrase describes. If not, it is a dangling modifier."],
+    ["Infinitive phrase", "", "“To” + verb and the words that go with it.", "*To pass the test*, you need practice.", "Using “for” to show purpose: {x For improve my English, I read.} {v To improve my English, I read.}"],
+    ["Gerund phrase", "", "A gerund and the words that go with it, used as a noun.", "*Reading novels* builds vocabulary.", "As a subject, it takes a singular verb: {x Reading novels are fun.} {v Reading novels is fun.}"],
+    ["Reduced relative clause", "SI", "A relative clause without its relative pronoun and “be”.", "The students *chosen for the final* were nervous. (= who were chosen)", "Reading it as the main verb. The main verb here is “were”."]
+  ],
+  Extra: [
+    ["Absolute phrase", "", "A noun plus a describing phrase that adds detail to the whole sentence.", "*Her hands shaking*, she opened the letter.", "Adding “were” makes a comma splice: {x Her hands were shaking, she opened the letter.}"],
+    ["Head noun", "", "The most important noun in a noun phrase.", "a *box* of old letters", "It is often not the last noun, so check it before you choose the verb."],
+    ["Pre-modifier / post-modifier", "", "A modifier that comes before or after the head noun.", "a *small* (pre) house *by the sea* (post)", "An adjective with its own phrase goes after the noun: {x a full of people room} {v a room full of people}"]
+  ]
+},
+{ title: "Clauses", lead: "Groups of words with a subject and a verb. Counting them tells you which punctuation is allowed.",
+  Must: [
+    ["Independent clause (IC)", "S", "A clause that can stand alone as a sentence.", "*It rained.*", "Thinking that it must be long. Two words can be enough."],
+    ["Dependent clause (DC)", "S", "A clause that can’t stand alone.", "*Because it rained*, we left.", "Thinking that it is complete because it has a subject and a verb. The word “because” makes it depend on another clause."],
+    ["Relative (adjective) clause", "SI", "A clause that describes a noun.", "The book *that I bought* is new.", "Missing it when “that” is hidden: “The book *I bought* is new.”"],
+    ["Adverb clause", "I", "A clause that tells you when, why, how or under what condition.", "We left *when it rained*.", "Writing it as its own sentence: {x We left. When it rained.}"],
+    ["Noun clause", "I", "A clause that does the job of a noun.", "I know *what she wants*.", "Using question word order: {x I know what does she want.}"]
+  ],
+  Good: [
+    ["Essential / nonessential clause", "S", "An essential clause tells you which one and takes no commas. A nonessential clause adds extra information and takes a pair.", "Students *who practice* improve. My father, *who lives in Medan*, is a doctor.", "Using “that” for extra information: {x My car, that is red, is old.} {v My car, which is red, is old.}"],
+    ["Indirect (embedded) question", "S", "A question inside a statement.", "She asked *where the station was*.", "Ending it with a question mark or using question order: {x She asked where was the station?}"]
+  ],
+  Extra: [
+    ["Nominal relative clause", "", "A clause with “what”, “whoever” or “whatever” that means “the thing that” or “the person who”.", "*What she said* was true.", "Adding the noun as well: {x The thing what she said was true.}"],
+    ["Cleft sentence", "I", "A sentence split in two to stress one part.", "*It was Ana who* found the key.", "Overusing it. Save it for when you need a contrast, such as Ana and not Budi."],
+    ["Verbless clause", "", "A shortened clause with no verb.", "*When in doubt*, ask.", "Its hidden subject should match the main subject: {x When ripe, you can eat the mango.} {v When ripe, the mango is sweet.}"]
+  ]
+},
+{ title: "Sentence types and errors", lead: "How clauses combine, and what goes wrong when they don’t.",
+  Must: [
+    ["Simple sentence", "I", "One independent clause.", "The train arrived late.", "Simple doesn’t mean short. “The train from Bandung arrived late and left early” is still one clause."],
+    ["Compound sentence", "I", "Two or more independent clauses joined together.", "The train was late, *so* we missed the show.", "Joining them with only a comma, which makes a comma splice."],
+    ["Complex sentence", "I", "An independent clause with at least one dependent clause.", "*Because the train was late*, we missed the show.", "Thinking that it means a long or difficult sentence. It only needs a dependent clause."],
+    ["Fragment", "S", "A group of words punctuated as a sentence although it isn’t complete.", "{x The man standing by the door.} {v The man is standing by the door.}", "Long fragments look complete. Check for a main verb, not for length."],
+    ["Run-on", "S", "Two independent clauses with nothing between them.", "{x It rained we left.} {v It rained, so we left.}", "A run-on isn’t just a long sentence. A long sentence can be correct, and a short one can be a run-on."],
+    ["Comma splice", "S", "Two independent clauses joined with only a comma.", "{x It rained, we left.} {v It rained; we left.}", "Trying to fix it with “however” and a comma: {x It rained, however, we stayed.} You still need a period or a semicolon."],
+    ["Dangling modifier", "S", "An opening phrase whose hidden subject isn’t the subject of the sentence.", "{x Walking home, the rain soaked me.} {v Walking home, I got soaked.}", "Being fooled by a possessive: {x Walking home, Ana’s phone rang.} The subject is the phone, not Ana."]
+  ],
+  Good: [
+    ["Compound-complex sentence", "", "At least two independent clauses and at least one dependent clause.", "*When it rained*, we left, but they stayed.", "Packing in too much. If you lose track of the clauses, make two sentences."],
+    ["Misplaced modifier", "", "A modifier in the wrong place, so it seems to describe the wrong thing.", "{x I saw a dog on the way home with three legs.} {v On the way home, I saw a dog with three legs.}", "Moving “only” changes the meaning: “*Only* I ate fish” is not “I ate *only* fish.”"],
+    ["Faulty parallelism", "", "Items in a list or pair that don’t share the same form.", "{x She likes reading, swimming and to cook.} {v She likes reading, swimming and cooking.}", "Missing it in long lists. Read each item directly after the words that come before the list."],
+    ["Declarative / interrogative", "S", "A declarative sentence states something. An interrogative sentence asks something.", "She left. Did she leave?", "A statement about a question is still declarative: {x I wonder why she left?} {v I wonder why she left.}"]
+  ],
+  Extra: [
+    ["Imperative", "", "A sentence that gives a command or instruction. The subject “you” is hidden.", "*Close* the door.", "Thinking that it is a fragment because you can’t see a subject."],
+    ["Exclamative", "", "A sentence that shows strong feeling, starting with “what” or “how”.", "*What a great idea!*", "Mixing the two patterns: {x How a great idea!} Avoid exclamatives in academic essays."],
+    ["Garden-path sentence", "", "A correct sentence that leads you to misread it at first.", "The old *man* the boat. (= Old people operate the boat.)", "Deciding too early which word is the verb. Here “man” is the verb."],
+    ["Ellipsis (omitted words)", "", "Leaving out words that the reader can work out.", "Ana can swim, and Budi can too. (= can swim too)", "Confusing it with the ellipsis mark (…), which is punctuation."]
+  ]
+},
+{ title: "Connectors", lead: "Words that join ideas. Their type decides the punctuation.",
+  Must: [
+    ["Coordinating conjunction (FANBOYS)", "S", "For, and, nor, but, or, yet, so. They join equal parts, including two independent clauses.", "It rained, *so* we left.", "Leaving out the conjunction and keeping only the comma, which makes a comma splice."],
+    ["Subordinating conjunction (WASABI)", "S", "A word that starts a dependent clause, such as when, although, since, because or if.", "*Although* it rained, we stayed.", "Adding “but” as well: {x Although it rained, but we stayed.}"],
+    ["Conjunctive adverb", "S", "An adverb that links two sentences by meaning: however, therefore, moreover.", "It rained; *however*, we stayed.", "Treating it like a FANBOYS word: {x It rained, however we stayed.}"],
+    ["Transition", "SI", "A word or phrase that shows how two ideas are related.", "Demand dropped. *As a result*, prices fell.", "Choosing by sound. Work out the relationship first: contrast, cause, example or addition."]
+  ],
+  Good: [
+    ["Correlative conjunction", "", "A pair that works together: both…and, either…or, not only…but also.", "She is *not only* a singer *but also* a dancer.", "Using different forms after each half: {x She not only sings but also a dancer.}"],
+    ["Conjunction vs. preposition", "I", "A conjunction is followed by a clause. A preposition is followed by a noun or an -ing form.", "*Although* it rained, we stayed. *Despite* the rain, we stayed.", "Mixing the two: {x Despite it rained, we stayed.} {x Despite of the rain} {v Despite the rain}"]
+  ],
+  Extra: [
+    ["Complementizer", "", "A word such as “that” which introduces a clause completing a verb, noun or adjective.", "I think *that* she left.", "Putting a comma around it: {x I think, that she left.}"],
+    ["Asyndeton", "", "Leaving out conjunctions on purpose.", "I came, I saw, I conquered.", "It is a literary effect. On the SAT and in essays, it usually looks like a comma splice."],
+    ["Polysyndeton", "", "Repeating a conjunction on purpose.", "We ran *and* laughed *and* sang.", "It suits stories and speeches. In an essay, use a normal list."]
+  ]
+},
+{ title: "Comparison, structure and style", lead: "Arranging a sentence so that it is clear and sounds right.",
+  Must: [
+    ["Comparative / superlative", "I", "Comparative forms compare two things. Superlative forms pick out one from a group.", "Java is *smaller* than Sumatra. It is the *most crowded* island.", "Comparing things that don’t match: {x The population of Java is larger than Sumatra.} {v The population of Java is larger than that of Sumatra.}"],
+    ["Parallel structure", "I", "Using the same form for items in a list or pair.", "The plan is *cheap*, *fast* and *safe*.", "Changing form halfway: {x The plan is cheap, fast and it saves energy.}"],
+    ["Word order", "", "The normal order in English: subject, verb, object, then manner, place and time.", "She speaks English *very well*.", "Splitting the verb from its object: {x She speaks very well English.}"]
+  ],
+  Good: [
+    ["Inversion", "I", "Putting the helping verb before the subject, often after a negative word.", "*Rarely do we* see such results.", "Forgetting to invert after a negative opener: {x Never I have seen this.} {v Never have I seen this.}"],
+    ["Reported speech", "", "Telling what someone said without quoting it.", "She said that she *was* tired.", "Mixing up “say” and “tell”: {x She said me that she was tired.} {v She told me that she was tired.}"],
+    ["Hedging", "I", "Making a claim more careful.", "Screen time *may* affect sleep.", "Using too much: {x It may possibly perhaps affect sleep.} One hedge is usually enough."],
+    ["Register", "I", "How formal or informal your language is.", "Formal: *children*. Informal: *kids*.", "Mixing them in one essay: {x The government should help kids out a bunch.}"]
+  ],
+  Extra: [
+    ["Fronting", "", "Moving something to the start of the sentence for emphasis.", "*This book* I really love.", "Repeating it with a pronoun: {x This book I really love it.}"],
+    ["Extraposition", "", "Moving a long subject to the end and starting with “it”.", "*It* is clear *that prices will rise*.", "Dropping “it”: {x Is clear that prices will rise.}"],
+    ["Intensifier", "", "A word that makes another word stronger.", "*extremely* cold, *absolutely* freezing", "Using “very” with a word that is already extreme: {x very freezing} {v absolutely freezing}"],
+    ["Double negative", "", "Two negatives in one clause.", "{x I don’t know nothing.} {v I don’t know anything.}", "“Hardly” is already negative: {x I can’t hardly see.} {v I can hardly see.}"]
+  ]
+},
+{ title: "Punctuation", lead: "Marks that show where ideas begin, end and connect.",
+  Must: [
+    ["Period  .", "S", "Ends a statement.", "The results were clear*.*", "Cutting off a dependent clause: {x Because it rained. We left.} {v Because it rained, we left.}"],
+    ["Comma  ,", "S", "Separates list items, opening phrases, extra information, and clauses before a FANBOYS word.", "After lunch*,* we went home.", "Separating a subject from its verb: {x The man in the blue shirt, is my uncle.}"],
+    ["Semicolon  ;", "S", "Joins two related independent clauses. It also separates list items that contain commas.", "It rained*;* we stayed home.", "Using it after a dependent clause: {x Although it rained; we went out.}"],
+    ["Colon  :", "S", "Introduces a list, an explanation or an example after an independent clause.", "She packed three things*:* a map, a flashlight and water.", "Putting it after an incomplete clause: {x She packed: a map and water.} {v She packed a map and water.}"],
+    ["Dash  —", "S", "Sets off extra information or adds a strong pause.", "Her answer*—*a firm no*—*surprised us.", "Mismatching the pair: {x Her answer—a firm no, surprised us.} Open and close with the same mark."],
+    ["Apostrophe  ’", "S", "Shows belonging, or missing letters.", "*Ana’s* bag, *don’t*", "Using it with possessive adjectives: {x The city lost it’s charm.} {v The city lost its charm.}"],
+    ["Question mark  ?", "S", "Ends a direct question.", "Where is she*?*", "Using it after an indirect question: {x He asked where she was?} {v He asked where she was.}"]
+  ],
+  Good: [
+    ["Parentheses  ( )", "S", "Set off extra information that the sentence doesn’t need.", "The festival *(held every May)* is free.", "Leaving a sentence that doesn’t work without them. Remove the part in parentheses to check."],
+    ["Serial comma", "S", "The comma before “and” or “or” in a list of three or more.", "tea, coffee*,* and milk", "Switching between using it and leaving it out. Both styles are accepted, so choose one. SAT passages normally use it."],
+    ["Hyphen  -", "", "Joins words that work as one.", "a *well-known* author, a *ten-year-old* girl", "Keeping it after the noun: “The author is *well known*” needs no hyphen."],
+    ["Quotation marks  “ ”", "", "Show someone’s exact words.", "She said, *“*I’m ready.*”*", "Using them for emphasis: {x We sell “fresh” bread.} This makes readers doubt that it is fresh."]
+  ],
+  Extra: [
+    ["Em dash vs. en dash", "", "The em dash (—) sets off information. The en dash (–) shows a range.", "2010*–*2020", "Using a hyphen for both. The hyphen (-) only joins words."],
+    ["Ellipsis mark  …", "", "Shows that words were left out of a quotation, or that a thought trails off.", "“The results *…* were clear.”", "Ending an essay list with it. Use “such as” before your examples instead."],
+    ["Brackets  [ ]", "", "Show words that you added to a quotation.", "“She *[Curie]* won twice.”", "Using parentheses instead, which suggests that the words were in the original."]
+  ]
+},
+{ title: "Linking and vocabulary", lead: "Choosing words well and making ideas flow, which matters most in IELTS.",
+  Must: [
+    ["Collocation", "I", "Words that naturally go together.", "*make a decision*, *heavy rain*", "Translating word for word: {x do a decision} {x strong rain}"],
+    ["Word formation / word family", "I", "Building related words from one root.", "*economy, economic, economical, economist*", "Choosing the wrong member: “economic” is about the economy, but “economical” means not wasteful."],
+    ["Paraphrase", "I", "Saying the same thing in different words.", "“The number of cars *rose*” becomes “*There was an increase* in the number of cars.”", "Swapping single words for near-synonyms that change the meaning. Change the structure too."]
+  ],
+  Good: [
+    ["Cohesion / coherence", "I", "Cohesion is how sentences are linked. Coherence is how logically the ideas are ordered.", "“Traffic is getting worse. *This problem* has two causes.”", "Starting every sentence with a linking word. That adds links but doesn’t make the ideas logical."],
+    ["Reference and substitution", "I", "Using words such as “this”, “it”, “one” or “do so” to avoid repeating yourself.", "I need a pen. Do you have *one*?", "Using “this” or “it” when the reader can’t tell what it means. Add a noun: “*this change*”."],
+    ["Discourse marker", "I", "A word or phrase that organizes what you say or shows your attitude.", "*Well*, it depends. *On the other hand*, it is cheaper.", "Repeating one marker, such as “you know”, or using memorized phrases that don’t fit."],
+    ["Connotation", "S", "The feeling a word carries beyond its basic meaning.", "*thrifty* (positive), *stingy* (negative)", "Choosing a word by its dictionary meaning only. Check whether the tone fits the passage."]
+  ],
+  Extra: [
+    ["Anaphora / cataphora", "", "Anaphora points back to something already named. Cataphora points forward.", "Back: *Ana* said *she* was tired. Forward: When *she* arrived, *Ana* was tired.", "“Anaphora” has a second meaning: repeating words at the start of several sentences for effect."],
+    ["Lexical density", "", "The share of content words in a text.", "“The *rapid growth* of *cities*” is denser than “*Cities* are *growing* very *fast*.”", "Thinking that denser is always better. Very dense writing is hard to read."]
+  ]
+}
+];
+
+/* Left column: what we say. Right column: what the exam says. */
+const SAT_NAMES = [
+  ["Independent clause (IC)", "Independent clause or main clause"],
+  ["Dependent clause (DC)", "Subordinate clause*"],
+  ["Main verb (MV)", "Main verb or finite verb*"],
+  ["To V, V-ing or V3 without a helping verb", "Nonfinite verb*"],
+  ["Extra information", "Supplementary phrase; nonessential or nonrestrictive element"],
+  ["Essential information", "Restrictive element"],
+  ["Noun that renames a noun", "Appositive phrase"],
+  ["Dangling modifier", "Subject-modifier placement"],
+  ["Linking adverb (“however”)", "Conjunctive adverb"],
+  ["Possessive noun (’s)", "Possessive or genitive*"],
+  ["Possessive adjective (“its”)", "Possessive determiner*"],
+  ["Period or question mark", "End punctuation"]
+];
+const IELTS_NAMES = [
+  ["Linking words", "Cohesive devices"],
+  ["Pronouns and words like “this” or “such”", "Reference and substitution"],
+  ["Complex sentences", "Complex structures"],
+  ["Vocabulary", "Lexical resource"],
+  ["Word forms", "Word formation"],
+  ["Grammar", "Grammatical range and accuracy"]
+];
+const FOOL = [
+  "The theory she explained *is* new. “Explained” is finite too, but it sits in a clause with a hidden “that”: the theory (that) she explained.",
+  "The bridge built in 1900 *collapsed*. “Built” stays the same when the time changes, so it isn’t finite here.",
+  "Although it rained, we *left*. “Rained” is inside the “although” clause.",
+  "That *is* new. Here “that” is the subject, so “is” really is the main verb."
+];
+/* ================= No need to touch anything below ================= */
+
+{
+  const $ = id => document.getElementById(id);
+  const LEVELS = ["Must", "Good", "Extra"];
+  const slug = s => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+  const fmt = s => s
+    .replace(/\{x (.*?)\}/g, '<span class="no">✗&nbsp;$1</span>')
+    .replace(/\{v (.*?)\}/g, '<span class="yes">✓&nbsp;$1</span>')
+    .replace(/\*(.+?)\*/g, "<b>$1</b>");
+  const plain = s => s.replace(/<[^>]+>|[*{}]/g, "").replace(/[’‘]/g, "'").toLowerCase();
+
+  /* terms */
+  const items = [], groups = [];
+  GROUPS.forEach((g, i) => {
+    const sec = document.createElement("section");
+    sec.id = slug(g.title);
+    sec.innerHTML = `<h2>${g.title}</h2><p class="lead">${g.lead}</p>`;
+    const blocks = [];
+    LEVELS.forEach(level => {
+      const block = document.createElement("div");
+      block.innerHTML = `<h3 class="level">${level}</h3><div class="panel"></div>`;
+      (g[level] || []).forEach(([term, exams, meaning, example, trap]) => {
+        const el = document.createElement("article");
+        const id = "t-" + slug(term);
+        const tags = [exams.includes("S") && "SAT", exams.includes("I") && "IELTS"].filter(Boolean);
+        el.className = "term";
+        el.id = id;
+        el.innerHTML = `<div><h4><a href="#${id}">${term}</a></h4>` +
+          (tags.length ? `<div class="tags">${tags.map(t => `<span class="tag ${t}">${t}</span>`).join("")}</div>` : "") +
+          `</div><div class="body"><p>${fmt(meaning)}</p>` +
+          `<p class="eg"><span class="lab">Example:</span> ${fmt(example)}</p>` +
+          `<p><span class="lab">Trap:</span> ${fmt(trap)}</p></div>`;
+        block.lastChild.append(el);
+        items.push({ el, level, tags, text: plain([term, meaning, example, trap].join(" ")) });
+      });
+      sec.append(block);
+      blocks.push(block);
+    });
+    $("groups").append(sec);
+    const link = document.createElement("a");
+    link.href = "#" + sec.id;
+    link.textContent = g.title;
+    $("tocnav").append(link);
+    groups.push({ sec, blocks, link });
+  });
+  document.querySelectorAll("#more section").forEach(s => {
+    const a = document.createElement("a");
+    a.href = "#" + s.id;
+    a.textContent = s.querySelector("h2").textContent;
+    $("tocnav").append(a);
+  });
+
+  /* tables */
+  const table = (id, exam, rows) => $(id).innerHTML =
+    `<thead><tr><th scope="col">What we usually say</th><th scope="col">What ${exam} says</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("") + "</tbody>";
+  table("satTable", "the SAT", SAT_NAMES);
+  table("ieltsTable", "IELTS", IELTS_NAMES);
+  $("fool").innerHTML = FOOL.map(s => `<li class="eg">${fmt(s)}</li>`).join("");
+
+  /* search and filters */
+  const state = { level: "", exam: "" };
+  const has = el => !!el.querySelector(".term:not([hidden])");
+  function apply() {
+    const words = plain($("q").value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    items.forEach(t => {
+      const ok = (!state.level || t.level === state.level) &&
+        (!state.exam || t.tags.includes(state.exam)) &&
+        words.every(w => t.text.includes(w));
+      t.el.hidden = !ok;
+      if (ok) n++;
+    });
+    groups.forEach(g => {
+      g.blocks.forEach(b => b.hidden = !has(b));
+      g.sec.hidden = !has(g.sec);
+      g.link.hidden = g.sec.hidden;
+    });
+    const filtered = words.length || state.level || state.exam;
+    $("count").textContent = filtered ? `${n} of ${items.length} terms` : `${items.length} terms`;
+    $("empty").hidden = n > 0;
+    $("key").hidden = !!words.length;
+    $("more").hidden = !!words.length;
+  }
+  function press() {
+    document.querySelectorAll(".set").forEach(s => s.querySelectorAll("button").forEach(b =>
+      b.setAttribute("aria-pressed", state[s.dataset.set] === b.dataset.v)));
+  }
+  function clear() {
+    state.level = state.exam = "";
+    $("q").value = "";
+    press();
+    apply();
+  }
+  /* after a filter change, bring the results back into view */
+  function toTop() {
+    const y = document.querySelector(".page").offsetTop - $("bar").offsetHeight;
+    if (scrollY > y) scrollTo(0, y);
+  }
+  document.querySelectorAll(".set button").forEach(b => b.addEventListener("click", () => {
+    const k = b.parentNode.dataset.set;
+    state[k] = k === "exam" && state.exam === b.dataset.v ? "" : b.dataset.v;
+    press();
+    apply();
+    toTop();
+  }));
+  $("q").addEventListener("input", () => { apply(); toTop(); });
+  $("reset").addEventListener("click", () => { clear(); $("q").focus(); });
+
+  /* links to a term or topic, even when a filter is hiding it */
+  function go() {
+    const el = location.hash && $(location.hash.slice(1));
+    if (!el) return;
+    if (el.closest("[hidden]")) clear();
+    el.scrollIntoView();
+  }
+  addEventListener("hashchange", go);
+
+  const size = () => document.documentElement.style.setProperty("--bar", $("bar").offsetHeight + 12 + "px");
+  addEventListener("resize", size);
+  const small = matchMedia("(max-width:820px)");
+  const fold = () => $("toc").open = !small.matches;
+  small.addEventListener("change", fold);
+  $("tocnav").addEventListener("click", () => { if (small.matches) $("toc").open = false; });
+
+  size();
+  fold();
+  apply();
+  go();
+  document.fonts?.ready.then(() => { size(); go(); });
+}
+</script>
+</body>
+</html>
